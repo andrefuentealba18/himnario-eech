@@ -177,7 +177,7 @@ export default function HomePage() {
             <GlobalSearch />
           </div>
 
-          <div className="home-navigation mt-8 w-full max-w-[580px] sm:mt-0">
+          <div className="home-navigation mt-4 w-full max-w-[580px] sm:mt-0">
             <div className="home-navigation-grid grid grid-cols-2 gap-3 sm:grid-cols-3">
               {navigationItems.map((item) => (
                 <div key={item.title} className="aspect-[1.55/1] w-full animate-in fade-in zoom-in-95 duration-500 sm:aspect-auto" style={{ animationDelay: item.delay }}>
