@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { PraiseListClient } from '@/components/praise-list-client';
+import { PraiseLibraryDrawer } from '@/components/praise-library-drawer';
 import { Music, ChevronLeft, Plus, Loader2, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -19,6 +20,8 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+export const dynamic = 'force-dynamic';
 
 export default function PraisesIndexPage() {
   const { praises, addPraises, isLoaded, addPraise } = usePraises();
@@ -175,6 +178,7 @@ export default function PraisesIndexPage() {
         onOpenChange={handleMultiPraiseOpenChange}
         onPraisesAdded={addPraises}
       />
+      <PraiseLibraryDrawer />
     </>
   );
 }

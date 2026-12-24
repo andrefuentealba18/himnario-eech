@@ -4,6 +4,8 @@ import { useParams } from 'next/navigation';
 import { RepertoirePrintClient } from '@/components/repertoire-print-client';
 import { Suspense } from 'react';
 
+export const dynamic = 'force-dynamic';
+
 function PrintContent() {
   const params = useParams();
   const id = params?.id as string;

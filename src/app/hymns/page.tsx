@@ -9,6 +9,9 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { PraiseLibraryDrawer } from '@/components/praise-library-drawer';
+
+export const dynamic = 'force-dynamic';
 
 export default function HymnsIndexPage() {
   const { hymns, isLoaded } = useHymns();
@@ -90,15 +93,16 @@ export default function HymnsIndexPage() {
   if (!isReady) return null;
 
   return (
-    <main className="relative flex flex-col items-center bg-background min-h-screen overflow-x-hidden animate-in fade-in duration-1000">
-      <div className="fixed inset-0 -z-10 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[120vw] h-[120vw] bg-blue-600/5 rounded-full blur-[140px] animate-aura-giant" />
-        <div className="absolute bottom-0 left-0 w-[100vw] h-[100vw] bg-red-600/5 rounded-full blur-[120px] animate-aura-giant" style={{ animationDirection: 'reverse' }} />
-        <div className="absolute inset-0 design-grid opacity-20" />
-      </div>
+    <>
+      <main className="relative flex flex-col items-center bg-background min-h-screen overflow-x-hidden animate-in fade-in duration-1000">
+        <div className="fixed inset-0 -z-10 pointer-events-none">
+          <div className="absolute top-0 right-0 w-[120vw] h-[120vw] bg-blue-600/5 rounded-full blur-[140px] animate-aura-giant" />
+          <div className="absolute bottom-0 left-0 w-[100vw] h-[100vw] bg-red-600/5 rounded-full blur-[120px] animate-aura-giant" style={{ animationDirection: 'reverse' }} />
+          <div className="absolute inset-0 design-grid opacity-20" />
+        </div>
 
-      <div className="w-full max-w-2xl mx-auto flex flex-col h-screen">
-        <header className="sticky top-0 z-20 bg-background/60 backdrop-blur-xl pt-16 pb-6 px-4 border-b flex flex-col items-center gap-4 transition-all duration-500">
+        <div className="w-full max-w-2xl mx-auto flex flex-col h-screen">
+          <header className="sticky top-0 z-20 bg-background/60 backdrop-blur-xl pt-16 pb-6 px-4 border-b flex flex-col items-center gap-4 transition-all duration-500">
             <div className="flex items-center justify-between w-full">
               <Button variant="ghost" size="icon" asChild className="rounded-full hover:bg-primary/10 transition-colors h-12 w-12">
                   <Link href="/">
@@ -135,6 +139,8 @@ export default function HymnsIndexPage() {
           <HymnListClient hymns={hymns} />
         </div>
       </div>
-    </main>
+      </main>
+    <PraiseLibraryDrawer />
+    </>
   );
 }

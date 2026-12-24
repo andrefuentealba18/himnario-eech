@@ -9,6 +9,8 @@ import { useParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import type { Repertoire } from '@/lib/repertoires';
 
+export const dynamic = 'force-dynamic';
+
 function EditRepertoireContent() {
   const params = useParams();
   const id = params?.id as string;

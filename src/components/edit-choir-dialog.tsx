@@ -45,22 +45,42 @@ const choirSchema = z.object({
 type FormData = z.infer<typeof choirSchema>;
 
 interface EditChoirDialogProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   choir: Choir;
-  onChoirUpdated: (updatedData: Omit<Choir, 'id'>) => void;
+  onChoirUpdated: (updatedData: Omit<Choir, 'id'>) => Promise<{ success: boolean; error?: string }> | void;
   onSaveComplete?: () => void;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
-export function EditChoirDialog({ children, choir, onChoirUpdated, onSaveComplete }: EditChoirDialogProps) {
-  const [open, setOpen] = useState(false);
+export function EditChoirDialog({
+  children,
+  choir,
+  onChoirUpdated,
+  onSaveComplete,
+  open: controlledOpen,
+  onOpenChange: controlledOnOpenChange,
+}: EditChoirDialogProps) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const isControlled = controlledOpen !== undefined;
+  const open = isControlled ? controlledOpen : internalOpen;
+  const setOpen = (nextOpen: boolean) => {
+    if (isControlled) {
+      controlledOnOpenChange?.(nextOpen);
+    } else {
+      setInternalOpen(nextOpen);
+    }
+  };
 
   const form = useForm<FormData>({
     resolver: zodResolver(choirSchema),
     defaultValues: {
       title: choir.title,
-      tone: choir.tone,
+      tone: choir.tone || '',
       lyrics: choir.lyrics,
-      speed: choir.speed,
+      speed: choir.speed || '',
     },
   });
   
@@ -75,19 +95,36 @@ export function EditChoirDialog({ children, choir, onChoirUpdated, onSaveComplet
     }
   }, [choir, form, open]);
 
+  const toneOptions = choir.tone && !musicalKeys.includes(choir.tone)
+    ? [choir.tone, ...musicalKeys]
+    : musicalKeys;
 
-  function onSubmit(values: FormData) {
-    onChoirUpdated(values);
-    setOpen(false);
-    onSaveComplete?.();
+  async function onSubmit(values: FormData) {
+    setIsSaving(true);
+    try {
+      const result = await onChoirUpdated({
+        title: values.title,
+        tone: values.tone || undefined,
+        speed: values.speed || undefined,
+        lyrics: values.lyrics,
+      });
+      if (!result || result.success) {
+        setOpen(false);
+        onSaveComplete?.();
+      }
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        {children}
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-lg" onCloseAutoFocus={(e) => e.preventDefault()}>
+      {children ? (
+        <DialogTrigger asChild>
+          {children}
+        </DialogTrigger>
+      ) : null}
+      <DialogContent className="w-[95vw] sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-[2rem]" onCloseAutoFocus={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>Editar Coro</DialogTitle>
           <DialogDescription>
@@ -95,7 +132,7 @@ export function EditChoirDialog({ children, choir, onChoirUpdated, onSaveComplet
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-2">
             <FormField
               control={form.control}
               name="title"
@@ -115,14 +152,14 @@ export function EditChoirDialog({ children, choir, onChoirUpdated, onSaveComplet
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Notas (Tonalidad)</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value || ''}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Selecciona una tonalidad" />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent>
-                      {musicalKeys.map(key => (
+                    <SelectContent className="max-h-60">
+                      {toneOptions.map(key => (
                         <SelectItem key={key} value={key}>{key}</SelectItem>
                       ))}
                     </SelectContent>
@@ -137,7 +174,7 @@ export function EditChoirDialog({ children, choir, onChoirUpdated, onSaveComplet
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Tipo de Coro</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value || ''}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Selecciona el tipo de coro" />
@@ -165,8 +202,13 @@ export function EditChoirDialog({ children, choir, onChoirUpdated, onSaveComplet
                 </FormItem>
               )}
             />
-            <DialogFooter>
-              <Button type="submit">Guardar Cambios</Button>
+            <DialogFooter className="gap-2 pt-2">
+              <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={isSaving}>
+                Cancelar
+              </Button>
+              <Button type="submit" disabled={isSaving}>
+                {isSaving ? 'Guardando...' : 'Guardar Cambios'}
+              </Button>
             </DialogFooter>
           </form>
         </Form>

@@ -19,6 +19,9 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { PraiseLibraryDrawer } from '@/components/praise-library-drawer';
+
+export const dynamic = 'force-dynamic';
 
 export default function ChoirsIndexPage() {
   const { choirs, addChoir, addChoirs, isLoaded } = useChoirs();
@@ -179,6 +182,7 @@ export default function ChoirsIndexPage() {
         onOpenChange={handleMultiOpenChange}
         onChoirsAdded={addChoirs}
       />
+      <PraiseLibraryDrawer />
     </>
   );
 }

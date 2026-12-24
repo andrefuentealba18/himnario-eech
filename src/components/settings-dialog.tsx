@@ -82,9 +82,14 @@ export function SettingsDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm" className="text-slate-400 hover:text-primary transition-colors font-bold uppercase tracking-widest text-[10px]">
-          <Settings className="mr-2 h-4 w-4" />
-          Configuración
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label="Configuración"
+          title="Configuración"
+          className="h-9 w-9 shrink-0 rounded-xl border-[#d8c99e]/75 bg-white/85 p-0 text-[#34577f] shadow-[0_6px_18px_-6px_rgba(31,45,68,0.2)] transition-all hover:-translate-y-0.5 hover:border-[#b89a62] hover:bg-[#fffdf8] hover:text-[#9a722c] active:scale-95 sm:h-11 sm:w-11 dark:border-[#806e48] dark:bg-slate-900/75 dark:hover:bg-slate-900"
+        >
+          <Settings className="h-4 w-4" />
         </Button>
       </DialogTrigger>
       <DialogContent className="w-[90vw] max-w-[320px] rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-950 animate-in fade-in zoom-in-95 duration-300" onCloseAutoFocus={(e) => e.preventDefault()}>

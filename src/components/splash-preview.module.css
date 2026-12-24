@@ -1,0 +1,109 @@
+.preview {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: auto;
+  background: #fff;
+  color: #1b2638;
+}
+
+.previewBadge {
+  position: fixed;
+  z-index: 130;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(38, 89, 160, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 28px rgba(27, 38, 56, 0.1);
+  color: #3972b8;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  backdrop-filter: blur(14px);
+}
+
+.finished {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: max(82px, env(safe-area-inset-top)) 22px max(28px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 170, 69, 0.1), transparent 36%),
+    #fff;
+}
+
+.finishCard {
+  width: min(100%, 430px);
+  padding: 34px 24px 28px;
+  border: 1px solid rgba(184, 145, 75, 0.22);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 80px rgba(31, 45, 68, 0.1);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: #9a722c;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.finishCard h1 {
+  margin: 0;
+  color: #172235;
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.description {
+  max-width: 320px;
+  margin: 12px auto 22px;
+  color: #657184;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.primaryButton {
+  border: 0;
+  background: #18243a;
+  color: #fff;
+}
+
+.primaryButton svg {
+  width: 16px;
+  height: 16px;
+}
+
+.secondaryButton {
+  margin-top: 10px;
+  border: 1px solid #e4e8ee;
+  background: #fff;
+  color: #536176;
+}

@@ -92,7 +92,7 @@ export function HymnDetailClient({ hymnId }: HymnDetailClientProps) {
 
   const handleToneUpdate = useCallback(async (newTone: string) => {
     if (!hymn) return { success: false };
-    const { number, id, ...restOfHymn } = hymn;
+    const { number, ...restOfHymn } = hymn;
     return await handleUpdate({ ...restOfHymn, tone: newTone });
   }, [hymn, handleUpdate]);
 

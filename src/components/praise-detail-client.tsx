@@ -4,7 +4,7 @@ import type { Praise } from '@/lib/praises';
 import { initialPraises } from '@/lib/praises-initial';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ZoomIn, ZoomOut, Share2, Star, Music, FileText } from 'lucide-react';
+import { ChevronLeft, ZoomIn, ZoomOut, Share2, Star, Music, FileText, Book, Mic, BookOpen, X } from 'lucide-react';
 import { usePraises } from '@/context/praises-context';
 import { useFavorites } from '@/hooks/use-favorites';
 import { useRecents } from '@/hooks/use-recents';
@@ -223,26 +223,21 @@ export function PraiseDetailClient({ praiseId }: PraiseDetailClientProps) {
         <div className="h-40 w-full" />
       </main>
 
-      <footer className="fixed bottom-8 left-0 w-full z-30 flex items-center justify-center px-4 pointer-events-none">
-           <div className="flex items-center justify-center gap-3 bg-background/80 backdrop-blur-2xl border border-white/20 dark:border-white/10 rounded-full shadow-[0_20px_50px_-12px_rgba(0,0,0,0.2)] p-2.5 animate-in slide-in-from-bottom-8 duration-1000 pointer-events-auto hover:scale-105 transition-transform">
-            <Button variant="outline" size="icon" onClick={decreaseFontSize} disabled={!isFontLoaded || fontSizeIndex === 0} className="rounded-full h-12 w-12 bg-white/50 dark:bg-white/5 border-none shadow-inner active:scale-90 transition-all">
-              <ZoomOut className="h-5 w-5" />
-            </Button>
-            <div className="w-px h-8 bg-slate-200 dark:bg-white/10" />
-            <div className="flex gap-2">
-              <PraiseAdminActions praise={praise} onUpdate={handleUpdate} onDelete={handleDelete} />
-              <Button variant="outline" size="icon" onClick={handleOpenLPCopy} className="rounded-full h-12 w-12 text-blue-600 hover:text-blue-700 bg-white/50 dark:bg-white/5 border-none shadow-inner active:scale-90 transition-all" title="Copiar para OpenLP">
-                <FileText className="h-5 w-5" />
-              </Button>
-              <Button variant="outline" size="icon" onClick={handleShare} className="rounded-full h-12 w-12 text-green-600 hover:text-green-700 bg-white/50 dark:bg-white/5 border-none shadow-inner active:scale-90 transition-all">
-                <Share2 className="h-5 w-5" />
-              </Button>
-            </div>
-            <div className="w-px h-8 bg-slate-200 dark:bg-white/10" />
-            <Button variant="outline" size="icon" onClick={increaseFontSize} disabled={!isFontLoaded || fontSizeIndex === fontSizes.length - 1} className="rounded-full h-12 w-12 bg-white/50 dark:bg-white/5 border-none shadow-inner active:scale-90 transition-all">
-              <ZoomIn className="h-5 w-5" />
-            </Button>
-         </div>
+      <footer className="fixed bottom-6 left-0 w-full z-30 flex items-center justify-center px-3 pointer-events-none">
+            <div className="mx-auto max-w-md flex items-center justify-center gap-0.5 bg-background/80 backdrop-blur-2xl border border-white/20 dark:border-white/10 rounded-full shadow-[0_20px_50px_-12px_rgba(0,0,0,0.25)] p-1 animate-in slide-in-from-bottom-8 duration-700 pointer-events-auto">
+             <Button variant="ghost" size="icon" onClick={decreaseFontSize} disabled={!isFontLoaded || fontSizeIndex === 0} className="rounded-full h-8 w-8 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="Reducir letra">
+               <ZoomOut className="h-4 w-4" />
+             </Button>
+             <Button variant="ghost" size="icon" onClick={increaseFontSize} disabled={!isFontLoaded || fontSizeIndex === fontSizes.length - 1} className="rounded-full h-8 w-8 text-slate-500 dark:text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="Aumentar letra">
+               <ZoomIn className="h-4 w-4" />
+             </Button>
+             <Button variant="ghost" size="icon" onClick={handleOpenLPCopy} className="rounded-full h-8 w-8 text-blue-600 hover:text-blue-700 hover:bg-blue-500/10 transition-colors" title="Copiar para OpenLP">
+               <FileText className="h-4 w-4" />
+             </Button>
+             <Button variant="ghost" size="icon" onClick={handleShare} className="rounded-full h-8 w-8 text-green-600 hover:text-green-700 hover:bg-green-500/10 transition-colors" title="Compartir por WhatsApp">
+               <Share2 className="h-4 w-4" />
+             </Button>
+           </div>
       </footer>
     </div>
   );

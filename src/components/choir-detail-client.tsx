@@ -94,7 +94,7 @@ export function ChoirDetailClient({ choirId }: ChoirDetailClientProps) {
         toast({ variant: 'destructive', title: 'Error al actualizar', description: 'No se pudo guardar el cambio.' });
     }
     return result;
-  }, [choir, updateChoir, router, toast]);
+  }, [choir, updateChoir, toast]);
 
   const handleToneUpdate = useCallback(async (newTone: string) => {
     if (!choir) return { success: false };
@@ -144,8 +144,8 @@ export function ChoirDetailClient({ choirId }: ChoirDetailClientProps) {
         <div className="absolute inset-0 design-grid opacity-[0.03]" />
       </div>
 
-      <header className="sticky top-0 z-20 flex items-center justify-between bg-background/60 backdrop-blur-md pt-8 pb-3 px-4 border-b">
-        <Button variant="ghost" size="icon" asChild className="h-9 w-9 rounded-full hover:bg-primary/10">
+      <header className="sticky top-0 z-20 flex items-center justify-between bg-background/80 backdrop-blur-xl pt-16 pb-4 sm:pt-6 sm:pb-4 px-4 border-b">
+        <Button variant="ghost" size="icon" asChild className="h-10 w-10 rounded-full hover:bg-primary/10 shrink-0">
           <Link href={backHref}>
             <ChevronLeft className="h-5 w-5 text-slate-600" />
             <span className="sr-only">Volver</span>
@@ -162,7 +162,10 @@ export function ChoirDetailClient({ choirId }: ChoirDetailClientProps) {
             </h1>
             <div className="flex items-center justify-center gap-2 mt-1.5">
                 <EditToneDialog song={choir} onToneUpdated={handleToneUpdate}>
-                  <button className="text-[10px] font-bold text-primary px-3 py-0.5 rounded-full border border-primary/20 bg-primary/5 backdrop-blur-md">
+                  <button
+                    type="button"
+                    className="text-[10px] font-bold text-primary px-3.5 py-1 rounded-full border border-primary/20 bg-primary/5 hover:bg-primary/15 active:scale-95 transition-all backdrop-blur-md cursor-pointer touch-manipulation"
+                  >
                     {choir.tone || 'Tonalidad'}
                   </button>
                 </EditToneDialog>

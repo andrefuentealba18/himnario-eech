@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { verifyAdminPin } from '@/lib/admin-auth';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ShieldCheck, Sparkles } from 'lucide-react';
 import { useChurch } from '@/context/church-context';
@@ -47,6 +48,7 @@ interface EditToneDialogProps {
 
 export function EditToneDialog({ children, song, onToneUpdated }: EditToneDialogProps) {
   const [open, setOpen] = useState(false);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { toast } = useToast();
   const { currentChurch } = useChurch();
   const [searchTerm, setSearchTerm] = useState('');
@@ -76,7 +78,7 @@ export function EditToneDialog({ children, song, onToneUpdated }: EditToneDialog
     if (open) {
       const initialTone = song.tone || '';
       toneForm.setValue('tone', initialTone);
-      setSearchTerm(initialTone);
+      setSearchTerm('');
       if (!requiresAuth) {
         setIsAuthenticated(true);
       }
@@ -97,47 +99,69 @@ export function EditToneDialog({ children, song, onToneUpdated }: EditToneDialog
     }
   }
   
-  function onPasswordSubmit(values: PasswordFormData) {
-    if (values.password === '4002') {
+  async function onPasswordSubmit(values: PasswordFormData) {
+    try {
+      const isAuthorized = await verifyAdminPin(values.password);
+      if (!isAuthorized) {
+        toast({
+          variant: 'destructive',
+          title: 'Contraseña Incorrecta',
+          description: 'Por favor, inténtalo de nuevo.',
+        });
+        return;
+      }
+
       toast({ 
         variant: 'success',
         title: 'Acceso concedido' 
       });
       setIsAuthenticated(true);
-    } else {
+    } catch (error) {
+      console.error('Could not authenticate admin:', error);
       toast({
         variant: 'destructive',
-        title: 'Contraseña Incorrecta',
-        description: 'Por favor, inténtalo de nuevo.',
+        title: 'No se pudo validar la clave',
+        description: 'La seguridad de Administración aún no está configurada.',
       });
+    } finally {
+      passwordForm.reset();
     }
-    passwordForm.reset();
   }
 
-  const handleOpenChange = (open: boolean) => {
-    setOpen(open);
-    if (!open) {
-      setTimeout(() => {
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setOpen(nextOpen);
+    if (nextOpen) {
+      if (!requiresAuth) {
+        setIsAuthenticated(true);
+      }
+    } else {
+      closeTimeoutRef.current = setTimeout(() => {
         toneForm.reset({ tone: song.tone || '' });
         passwordForm.reset({ password: '' });
         setSearchTerm('');
         setIsAuthenticated(false);
-      }, 300);
+        closeTimeoutRef.current = null;
+      }, 200);
     }
-  }
+  };
 
   const handleKeySelection = (key: string) => {
     toneForm.setValue('tone', key, { shouldValidate: true });
-    setSearchTerm(key);
   };
 
+
+  const selectedTone = toneForm.watch('tone');
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         {children}
       </DialogTrigger>
-      <DialogContent className={isAuthenticated ? "sm:max-w-md rounded-[2.5rem]" : "w-[95vw] max-w-[320px] rounded-[2.5rem] p-0 border-none shadow-2xl bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl overflow-hidden"}>
+      <DialogContent className={isAuthenticated ? "w-[95vw] sm:max-w-md max-h-[90vh] overflow-y-auto rounded-[2.5rem]" : "w-[95vw] max-w-[320px] rounded-[2.5rem] p-0 border-none shadow-2xl bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl overflow-hidden"}>
         {!isAuthenticated ? (
            <div className="p-8">
              <DialogHeader className="text-center space-y-4">
@@ -164,7 +188,8 @@ export function EditToneDialog({ children, song, onToneUpdated }: EditToneDialog
                        <FormLabel className="sr-only">Contraseña</FormLabel>
                        <FormControl>
                          <Input 
-                           type="password" 
+                           type="password"
+                           inputMode="numeric"
                            placeholder="••••" 
                            {...field} 
                            className="text-center tracking-[0.8em] font-black h-14 text-xl rounded-[1rem] border-2 bg-white/50 dark:bg-white/5 focus:border-primary transition-all shadow-inner" 
@@ -215,18 +240,23 @@ export function EditToneDialog({ children, song, onToneUpdated }: EditToneDialog
                 <ScrollArea className="h-48 w-full rounded-xl border-2 bg-slate-50 dark:bg-black/20">
                   <div className="p-2">
                     {filteredKeys.length > 0 ? (
-                      filteredKeys.map(key => (
-                        <div
-                          key={key}
-                          className="text-sm font-bold p-3 cursor-pointer rounded-lg hover:bg-primary hover:text-white transition-colors mb-1"
-                          onMouseDown={(e) => {
-                            e.preventDefault();
-                            handleKeySelection(key);
-                          }}
-                        >
-                          {key}
-                        </div>
-                      ))
+                      filteredKeys.map(key => {
+                        const isSelected = selectedTone === key;
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            className={`w-full text-left text-sm font-bold p-3 cursor-pointer rounded-lg transition-colors mb-1 touch-manipulation ${
+                              isSelected
+                                ? 'bg-primary text-white shadow-sm'
+                                : 'hover:bg-primary hover:text-white active:bg-primary active:text-white'
+                            }`}
+                            onClick={() => handleKeySelection(key)}
+                          >
+                            {key}
+                          </button>
+                        );
+                      })
                     ) : (
                       <p className="p-4 text-xs font-bold uppercase text-center text-muted-foreground opacity-50">No se hallaron tonos</p>
                     )}

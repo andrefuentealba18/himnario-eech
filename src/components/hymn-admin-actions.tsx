@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { verifyAdminPin } from '@/lib/admin-auth';
 import { Settings, Edit, Trash2, ShieldCheck, Sparkles } from 'lucide-react';
 import { useChurch } from '@/context/church-context';
 import { EditHymnDialog } from './edit-hymn-dialog';
@@ -41,7 +42,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 interface HymnAdminActionsProps {
-  hymn: Hymn;
+  hymn: Omit<Hymn, 'id'>;
   onDelete: () => Promise<void>;
   onUpdate: (data: Omit<Hymn, 'number' | 'id'>) => Promise<{ success: boolean }>;
 }
@@ -62,21 +63,33 @@ export function HymnAdminActions({ hymn, onDelete, onUpdate }: HymnAdminActionsP
     defaultValues: { password: '' },
   });
 
-  function onPasswordSubmit(values: z.infer<typeof passwordSchema>) {
-    if (values.password === '4002') {
+  async function onPasswordSubmit(values: z.infer<typeof passwordSchema>) {
+    try {
+      const isAuthorized = await verifyAdminPin(values.password);
+      if (!isAuthorized) {
+        toast({
+          variant: 'destructive',
+          title: 'Contraseña Incorrecta',
+          description: 'Por favor, inténtalo de nuevo.',
+        });
+        return;
+      }
+
       toast({ 
         variant: 'success',
         title: 'Acceso concedido' 
       });
       setIsAuthenticated(true);
-    } else {
+    } catch (error) {
+      console.error('Could not authenticate admin:', error);
       toast({
         variant: 'destructive',
-        title: 'Contraseña Incorrecta',
-        description: 'Por favor, inténtalo de nuevo.',
+        title: 'No se pudo validar la clave',
+        description: 'La seguridad de Administración aún no está configurada.',
       });
+    } finally {
+      form.reset();
     }
-    form.reset();
   }
 
   const handleOpenChange = (open: boolean) => {
@@ -112,23 +125,18 @@ export function HymnAdminActions({ hymn, onDelete, onUpdate }: HymnAdminActionsP
       </DialogTrigger>
       <DialogContent className={isAuthenticated ? "sm:max-w-lg rounded-[2.5rem]" : "w-[95vw] max-w-[320px] rounded-[2.5rem] p-0 border-none shadow-2xl bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl overflow-hidden"} onCloseAutoFocus={(e) => e.preventDefault()}>
         {!isAuthenticated ? (
-          <div className="p-8">
-            <DialogHeader className="text-center space-y-4">
-              <div className="relative mx-auto w-fit">
-                <div className="absolute inset-0 bg-primary/20 blur-2xl rounded-full scale-150 animate-pulse" />
-                <div className="relative p-4 bg-gradient-to-tr from-primary to-blue-400 rounded-full shadow-xl">
-                  <ShieldCheck className="h-7 w-7 text-white" />
-                </div>
+          <div className="p-6 text-center">
+            <DialogHeader className="text-center space-y-3 mb-4">
+              <div className="mx-auto w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                <ShieldCheck className="h-6 w-6 text-slate-600 dark:text-slate-300" />
               </div>
-              <div className="space-y-1">
-                <DialogTitle className="text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white">Admin</DialogTitle>
-                <DialogDescription className="text-[10px] font-bold tracking-[0.2em] text-slate-400 uppercase">
-                  Confirma tu clave
-                </DialogDescription>
-              </div>
+              <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-white">Acceso de Administrador</DialogTitle>
+              <DialogDescription className="text-sm text-slate-500 dark:text-slate-400">
+                Ingresa la contraseña para continuar
+              </DialogDescription>
             </DialogHeader>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onPasswordSubmit)} className="space-y-6 py-6">
+              <form onSubmit={form.handleSubmit(onPasswordSubmit)} className="space-y-4 text-center">
                 <FormField
                   control={form.control}
                   name="password"
@@ -136,26 +144,26 @@ export function HymnAdminActions({ hymn, onDelete, onUpdate }: HymnAdminActionsP
                     <FormItem>
                       <FormLabel className="sr-only">Contraseña</FormLabel>
                       <FormControl>
-                        <Input 
-                          type="password" 
-                          placeholder="••••" 
-                          {...field} 
-                          className="text-center tracking-[0.8em] font-black h-14 text-xl rounded-[1rem] border-2 bg-white/50 dark:bg-white/5 focus:border-primary transition-all shadow-inner" 
-                          autoFocus 
+                        <Input
+                          type="password"
+                          placeholder="Contraseña"
+                          {...field}
+                          className="h-11 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-center tracking-widest"
+                          autoFocus
                         />
                       </FormControl>
-                      <FormMessage className="text-center text-[10px] font-bold uppercase mt-2" />
+                      <FormMessage className="text-center text-xs" />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full rounded-[1rem] h-14 font-black uppercase tracking-widest shadow-lg shadow-primary/20 bg-primary text-white">
-                  Entrar
+                <Button type="submit" className="w-full h-11 rounded-lg font-medium">
+                  Ingresar
                 </Button>
               </form>
             </Form>
           </div>
         ) : (
-          <div className="p-6">
+          <div className="p-6 text-center">
             <DialogHeader>
               <DialogTitle className="font-headline text-2xl font-bold">Administrar Himno</DialogTitle>
               <DialogDescription className="text-sm">¿Qué deseas hacer con el himno #{hymn.number} "{hymn.title}"?</DialogDescription>

@@ -13,3 +13,7 @@ La bandeja de “Ayuda y sugerencias” usa una API del servidor y la colección
 3. Despliega la aplicación después de configurar las variables. Para desarrollo local, usa las mismas variables en `.env.local`, que está ignorado por Git.
 
 La sesión administrativa se valida en el servidor y expira después de ocho horas. Las reglas de esta colección no cambian los permisos del resto de los datos existentes.
+
+## Versículos en la animación de bienvenida
+
+La animación muestra al azar uno de los versículos Reina-Valera 1909 incluidos en `src/lib/splash-verses.ts` y evita repetir el último que se mostró. Esta edición de dominio público no requiere una conexión externa ni una clave API. El texto se consultó en [Wikisource: Reina-Valera 1909](https://es.wikisource.org/wiki/Biblia_Reina-Valera_1909).

@@ -88,8 +88,9 @@
   flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 8px;
+  justify-content: center;
+  gap: clamp(16px, 3vh, 26px);
+  transform: translateY(clamp(8px, 1.5vh, 16px));
   text-align: center;
 }
 
@@ -218,10 +219,6 @@
   animation: rise-in 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.brandStage {
-  margin-bottom: 212px;
-}
-
 .title {
   margin: 0;
   color: #172235;
@@ -324,13 +321,12 @@
 
 .verseStage {
   max-width: 470px;
-  margin-bottom: 218px;
 }
 
 .verseCard {
   position: relative;
   margin-top: 0;
-  padding: 18px 28px 26px;
+  padding: 16px 24px 20px;
   border: 1px solid rgba(184, 145, 75, 0.28);
   border-radius: 24px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(250, 248, 242, 0.94));
@@ -342,17 +338,17 @@
   margin: 0;
   color: #263247;
   font-family: var(--font-headline), Georgia, serif;
-  font-size: clamp(16px, 3.4vw, 20px);
+  font-size: clamp(13px, 2.8vw, 17px);
   font-weight: 500;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .verseReference {
-  margin: 22px 0 0;
+  margin: 12px 0 0;
   color: #9a722c;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-shadow: 0 0 16px rgba(231, 201, 139, 0.25);
   text-transform: uppercase;
 }
@@ -467,16 +463,6 @@
     transform: translateY(clamp(12px, 2.8vh, 24px));
   }
 
-  .content {
-    transform: translateY(clamp(14px, 3.3vh, 28px));
-  }
-
-  .brandStage,
-  .verseStage {
-    position: relative;
-    top: clamp(20px, 3.2vh, 28px);
-  }
-
   .eyebrow {
     margin-bottom: 12px;
     font-size: 8px;
@@ -486,10 +472,6 @@
   .emblem {
     width: 164px;
     height: 164px;
-  }
-
-  .brandStage {
-    margin-bottom: 212px;
   }
 
   .logoFrame {
@@ -521,14 +503,6 @@
     width: 142px;
     height: 142px;
     margin-top: 20px;
-  }
-
-  .brandStage {
-    margin-bottom: 108px;
-  }
-
-  .verseStage {
-    margin-bottom: 148px;
   }
 
   .logoFrame {

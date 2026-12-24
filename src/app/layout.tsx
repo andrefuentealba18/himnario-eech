@@ -90,7 +90,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
-      <body className="font-body antialiased min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 dark:from-[#020617] dark:via-[#0a0f1c] dark:to-[#0f172a] selection:bg-primary/20 selection:text-primary transition-colors duration-500 print:bg-white print:bg-none">
+      <body className="font-body antialiased min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 dark:from-[#020617] dark:via-[#0a0f1c] dark:to-[#0f172a] selection:bg-primary/20 selection:text-primary transition-colors duration-500 print:bg-white print:bg-none overflow-x-hidden">
         <div className="fixed inset-0 -z-50 overflow-hidden pointer-events-none bg-slate-50 dark:bg-[#020617] print:hidden">
           {/* Mesh gradient orbs - animated */}
           <div className="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] bg-blue-500/20 dark:bg-blue-600/20 rounded-full animate-aura-giant blur-[100px]" />

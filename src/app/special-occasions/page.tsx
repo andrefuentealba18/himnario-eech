@@ -10,6 +10,9 @@ import { useSpecialOccasions } from '@/context/special-occasions-context';
 import { SpecialOccasionListClient } from '@/components/special-occasion-list-client';
 import { AddSpecialOccasionDialog } from '@/components/add-special-occasion-dialog';
 import type { SpecialCategory } from '@/lib/special-occasions';
+import { PraiseLibraryDrawer } from '@/components/praise-library-drawer';
+
+export const dynamic = 'force-dynamic';
 
 export default function SpecialOccasionsPage() {
   const { specialOccasions, isLoaded } = useSpecialOccasions();
@@ -76,6 +79,7 @@ export default function SpecialOccasionsPage() {
   if (!isReady) return null;
 
   return (
+    <>
     <main className="relative flex flex-col items-center bg-background min-h-screen animate-in fade-in duration-1000">
       <div className="fixed inset-0 -z-10 pointer-events-none opacity-40">
         <div className="absolute top-0 right-0 w-[100vw] h-[100vw] bg-primary/10 rounded-full blur-[140px] animate-aura-giant" />
@@ -116,6 +120,8 @@ export default function SpecialOccasionsPage() {
           />
         </div>
       </div>
-    </main>
+      </main>
+    <PraiseLibraryDrawer />
+    </>
   );
 }

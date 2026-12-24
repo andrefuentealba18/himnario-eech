@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { ChevronRight, Smartphone } from 'lucide-react';
+import { Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -99,21 +99,14 @@ export function HelpRequestDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
+          type="button"
           variant="outline"
-          className="group h-auto w-full justify-start gap-3 rounded-2xl border-primary/15 bg-white/75 px-4 py-3 text-left shadow-sm transition-all hover:border-primary/40 hover:bg-white dark:bg-slate-900/70 dark:hover:bg-slate-900"
+          size="icon"
+          aria-label="Pedir ayuda"
+          title="Pedir ayuda"
+          className="h-9 w-9 rounded-xl border-[#d8c99e]/80 bg-gradient-to-br from-white to-[#fbf8f0] text-[#34577f] shadow-[0_6px_18px_-6px_rgba(31,45,68,0.22)] transition-all hover:-translate-y-0.5 hover:border-[#b89a62] hover:bg-[#fffdf8] hover:text-[#9a722c] active:scale-95 dark:border-[#806e48] dark:from-slate-900 dark:to-[#202b3b] dark:text-[#e5c887] dark:hover:bg-slate-900 sm:h-11 sm:w-11"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-transform group-hover:scale-105">
-            <Smartphone className="h-6 w-6" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
-              Pedir ayuda
-            </span>
-            <span className="mt-1 block text-[10px] font-medium text-muted-foreground">
-              Envía una consulta o sugerencia
-            </span>
-          </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          <Smartphone className="h-4 w-4 sm:h-5 sm:w-5" />
         </Button>
       </DialogTrigger>
 

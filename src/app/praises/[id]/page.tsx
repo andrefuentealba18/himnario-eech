@@ -2,6 +2,8 @@ import { Suspense } from 'react';
 import { PraiseDetailClient } from '@/components/praise-detail-client';
 import { initialPraises } from '@/lib/praises-initial';
 
+export const dynamic = 'force-dynamic';
+
 const slugify = (text: string): string =>
   text.toString().toLowerCase()
     .replace(/\s+/g, '-')

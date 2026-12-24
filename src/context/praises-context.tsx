@@ -230,6 +230,7 @@ export function PraisesProvider({ children }: { children: ReactNode }) {
   
   const updatePraise = useCallback(async (praiseId: string, newPraiseData: Omit<Praise, 'id'>): Promise<{ success: boolean; error?: string }> => {
     if (!firestore) return { success: false, error: 'firestore_unavailable' };
+    if (!currentChurch) return { success: false, error: 'no_church_selected' };
     
     const docRef = doc(firestore, 'churches', currentChurch.id, 'praises', praiseId);
     setDoc(docRef, removeUndefined(newPraiseData), { merge: true })

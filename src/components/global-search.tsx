@@ -103,12 +103,12 @@ export function GlobalSearch() {
         <Popover open={isOpen} onOpenChange={setIsOpen}>
             <PopoverAnchor>
                 <div className="relative">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-[#526176] dark:text-slate-400" />
                     {isLoaded ? null : <Loader2 className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground animate-spin" />}
                     <Input
                         type="search"
                         placeholder="Buscar por título o letra..."
-                        className="pl-10 pr-10 w-full text-sm h-11 sm:h-12 rounded-full shadow-md bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-slate-200/80 dark:border-white/10"
+                        className="h-12 w-full rounded-full border-[#d8d1c1] bg-white/90 pl-11 pr-10 text-sm shadow-[0_6px_18px_-7px_rgba(31,45,68,0.22)] backdrop-blur-md focus-visible:ring-[#b89a62]/45 dark:border-slate-700 dark:bg-slate-900/80 sm:h-[60px]"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         disabled={!isLoaded}

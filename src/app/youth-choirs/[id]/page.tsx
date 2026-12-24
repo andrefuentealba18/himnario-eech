@@ -2,6 +2,8 @@ import { Suspense } from 'react';
 import { YouthChoirDetailClient } from '@/components/youth-choir-detail-client';
 import { initialYouthChoirs } from '@/lib/youth-choirs-initial';
 
+export const dynamic = 'force-dynamic';
+
 const slugify = (text: string): string =>
   text.toString().toLowerCase()
     .replace(/\s+/g, '-')

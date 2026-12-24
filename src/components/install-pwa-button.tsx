@@ -47,9 +47,14 @@ export function InstallPWAButton() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm" className="text-slate-400 hover:text-primary transition-colors font-bold uppercase tracking-widest text-[10px]">
-          <Download className="mr-2 h-4 w-4" />
-          Descargar App
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label="Descargar App"
+          title="Descargar App"
+          className="h-9 w-9 shrink-0 rounded-xl border-[#d8c99e]/75 bg-white/85 p-0 text-[#34577f] shadow-[0_6px_18px_-6px_rgba(31,45,68,0.2)] transition-all hover:-translate-y-0.5 hover:border-[#b89a62] hover:bg-[#fffdf8] hover:text-[#9a722c] active:scale-95 sm:h-11 sm:w-11 dark:border-[#806e48] dark:bg-slate-900/75 dark:hover:bg-slate-900"
+        >
+          <Download className="h-4 w-4" />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md" onCloseAutoFocus={(e) => e.preventDefault()}>

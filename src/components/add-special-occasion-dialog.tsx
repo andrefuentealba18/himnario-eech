@@ -41,6 +41,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Plus, ShieldCheck, Search, CheckCircle2, ChevronRight, ListChecks, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { verifyAdminPin } from '@/lib/admin-auth';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -155,16 +156,29 @@ export function AddSpecialOccasionDialog({ initialCategory }: AddSpecialOccasion
     },
   });
 
-  const handleAuth = (e: React.FormEvent) => {
+  const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === '4002') {
+    try {
+      const isAuthorized = await verifyAdminPin(password);
+      if (!isAuthorized) {
+        toast({ variant: 'destructive', title: 'Clave incorrecta' });
+        return;
+      }
+
       setIsAuthenticated(true);
-      toast({ 
+      toast({
         title: '🔓 Desbloqueado',
         className: 'fixed right-4 top-4 bg-emerald-500 text-white rounded-full flex items-center justify-center px-4 py-2 text-xs font-black border-none shadow-2xl z-[100] !m-0'
       });
-    } else {
-      toast({ variant: "destructive", title: "Clave incorrecta" });
+    } catch (error) {
+      console.error('Could not authenticate admin:', error);
+      toast({
+        variant: 'destructive',
+        title: 'No se pudo validar la clave',
+        description: 'La seguridad de Administración aún no está configurada.',
+      });
+    } finally {
+      setPassword('');
     }
   };
 

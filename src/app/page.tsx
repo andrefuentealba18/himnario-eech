@@ -4,18 +4,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Music, Book, BookOpen, Mic, Library, WifiOff, Sparkles, Loader2, ChevronRight, ShieldCheck, MapPin } from 'lucide-react';
+import { Music, Book, BookOpen, Mic, Library, Sparkles, MapPin } from 'lucide-react';
 import { SettingsDialog } from '@/components/settings-dialog';
 import { InstallPWAButton } from '@/components/install-pwa-button';
 import { AppearanceDialog } from '@/components/appearance-dialog';
 import { GlobalSearch } from '@/components/global-search';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { useHymns } from '@/context/hymns-context';
-import { usePraises } from '@/context/praises-context';
-import { useChoirs } from '@/context/choirs-context';
-import { useYouthChoirs } from '@/context/youth-choirs-context';
-import { useSpecialOccasions } from '@/context/special-occasions-context';
-import { useAppearance } from '@/hooks/use-appearance';
 import { useChurch } from '@/context/church-context';
 import { useEffect, useState } from 'react';
 import { AppSplash } from '@/components/app-splash';
@@ -26,59 +20,53 @@ const navigationItems = [
     title: "Himnos",
     href: "/hymns",
     icon: Book,
-    color: "from-blue-500/20 to-blue-600/5",
-    iconColor: "text-blue-600 dark:text-blue-400",
+    color: "border-[#a8cde4] bg-gradient-to-br from-[#e6f5ff] via-[#d7edfb] to-[#b6dcf4] dark:border-sky-800 dark:from-sky-950/70 dark:via-slate-900 dark:to-blue-900/50",
+    iconColor: "text-[#2e6fa8] dark:text-sky-300",
     delay: "100ms"
   },
   {
     title: "Alabanzas",
     href: "/praises",
     icon: Music,
-    color: "from-indigo-500/20 to-indigo-600/5",
-    iconColor: "text-indigo-600 dark:text-indigo-400",
+    color: "border-[#c8aad8] bg-gradient-to-br from-[#f8effc] via-[#ebdcf4] to-[#d2b8e8] dark:border-purple-800 dark:from-purple-950/70 dark:via-slate-900 dark:to-violet-900/50",
+    iconColor: "text-[#8052b4] dark:text-purple-300",
     delay: "150ms"
   },
   {
     title: "Coros",
     href: "/choirs",
     icon: Mic,
-    color: "from-rose-500/20 to-rose-600/5",
-    iconColor: "text-rose-600 dark:text-rose-400",
+    color: "border-[#e49b9e] bg-gradient-to-br from-[#ffd8d9] via-[#f9b1b3] to-[#ea8e94] dark:border-rose-800 dark:from-rose-950/70 dark:via-slate-900 dark:to-red-900/50",
+    iconColor: "text-[#b34f5b] dark:text-rose-300",
     delay: "200ms"
   },
   {
     title: "Agrupaciones",
     href: "/youth-choirs",
     icon: Library,
-    color: "from-amber-500/20 to-amber-600/5",
-    iconColor: "text-amber-600 dark:text-amber-400",
+    color: "border-[#d7ad5c] bg-gradient-to-br from-[#fff0c8] via-[#f7d88d] to-[#ebb95e] dark:border-amber-800 dark:from-amber-950/70 dark:via-slate-900 dark:to-orange-900/50",
+    iconColor: "text-[#aa792b] dark:text-amber-300",
     delay: "250ms"
   },
   {
     title: "Repertorios",
     href: "/repertoire",
     icon: BookOpen,
-    color: "from-emerald-500/20 to-emerald-600/5",
-    iconColor: "text-emerald-600 dark:text-emerald-400",
+    color: "border-[#72c7b4] bg-gradient-to-br from-[#d9f7ef] via-[#b8edde] to-[#81d6c2] dark:border-teal-800 dark:from-teal-950/70 dark:via-slate-900 dark:to-emerald-900/50",
+    iconColor: "text-[#268a7a] dark:text-teal-300",
     delay: "300ms"
   },
   {
     title: "Especiales",
     href: "/special-occasions",
     icon: Sparkles,
-    color: "from-purple-500/20 to-purple-600/5",
-    iconColor: "text-purple-600 dark:text-purple-400",
+    color: "border-[#7652b7] bg-gradient-to-br from-[#ad83ed] via-[#9567dc] to-[#6f42c0] dark:border-violet-500 dark:from-violet-600 dark:via-purple-700 dark:to-indigo-900",
+    iconColor: "text-[#fff1c8]",
     delay: "350ms"
   }
 ];
 
 export default function HomePage() {
-  const { isLoaded: hymnsLoaded } = useHymns();
-  const { isLoaded: praisesLoaded } = usePraises();
-  const { isLoaded: choirsLoaded } = useChoirs();
-  const { isLoaded: youthChoirsLoaded } = useYouthChoirs();
-  const { isLoaded: specialOccasionsLoaded } = useSpecialOccasions();
-  const { isLoaded: appearanceLoaded } = useAppearance();
   const { currentChurch, openChurchSelector } = useChurch();
   
   const [showSplash, setShowSplash] = useState(true);
@@ -87,8 +75,6 @@ export default function HomePage() {
   useEffect(() => {
     setIsReady(true);
   }, []);
-
-  const isFullySynced = hymnsLoaded && praisesLoaded && choirsLoaded && youthChoirsLoaded && specialOccasionsLoaded && appearanceLoaded;
 
   const insigniaUrl = (PlaceHolderImages || []).find(img => img.id === 'eech-insignia')?.imageUrl || 'https://i.postimg.cc/bNZNNhmG/606348111-1237680331839203-2151282478766843505-n.jpg';
 
@@ -103,39 +89,31 @@ export default function HomePage() {
   if (!isReady) return null;
 
   return (
-    <div className="relative min-h-screen w-full bg-transparent text-foreground overflow-x-hidden font-body flex flex-col animate-in fade-in duration-1000">
+    <div className="relative min-h-svh w-full overflow-x-hidden bg-[#fffefb] font-body text-[#1b2638] animate-in fade-in duration-1000 dark:bg-[#111827] dark:text-slate-100">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#fffefb] to-[#faf8f2] dark:from-[#111827] dark:via-[#131b29] dark:to-[#1b2638]" />
+        <div className="absolute -left-[28%] -top-[28%] h-[75vw] w-[75vw] rounded-full bg-[#3972b8]/[0.08] blur-[100px] animate-aura-slow dark:bg-[#3972b8]/[0.12]" />
+        <div className="absolute -bottom-[36%] -right-[24%] h-[78vw] w-[78vw] rounded-full bg-[#e5c887]/[0.13] blur-[110px] animate-aura-slow dark:bg-[#b89a62]/[0.12]" style={{ animationDelay: '4s' }} />
+        <div className="absolute inset-0 opacity-30 dark:opacity-10 [background-image:radial-gradient(circle_at_2px_2px,rgba(184,154,98,0.2)_1px,transparent_1px)] [background-size:72px_72px]" />
+      </div>
 
-      <div className="relative z-10 flex flex-col flex-1">
-        
-        <div className="flex items-center justify-between px-4 pt-11 pb-1 sm:px-6 sm:pt-14 sm:pb-3">
-          <div className="flex items-center gap-2">
-            {isFullySynced ? (
-              <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/60 dark:bg-white/5 backdrop-blur-md border border-green-500/20 shadow-sm transition-all duration-500 hover:scale-105">
-                <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[8px] font-black uppercase tracking-widest text-green-600 dark:text-green-400">Offline</span>
-              </div>
-            ) : (
-              <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/60 dark:bg-white/5 backdrop-blur-md border border-amber-500/20 shadow-sm">
-                <WifiOff className="h-2 w-2 text-amber-500 animate-bounce" />
-                <span className="text-[8px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-400">Sinc...</span>
-              </div>
-            )}
-          </div>
-          <AppearanceDialog />
+      <div className="relative z-10 flex min-h-svh flex-col">
+        <div className="absolute right-3 top-3 z-30 sm:right-5 sm:top-5">
+          <AppearanceDialog compact />
         </div>
 
-        <main className="container max-w-lg mx-auto flex-1 flex flex-col items-center px-4 py-2 space-y-4 sm:space-y-5">
+        <main className="container mx-auto flex min-h-svh max-w-2xl flex-1 flex-col items-center justify-center gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:gap-4">
           
-          <header className="w-full text-center space-y-3 sm:space-y-4 animate-in fade-in slide-in-from-top-3 duration-700">
+          <header className="w-full space-y-2.5 text-center animate-in fade-in slide-in-from-top-3 duration-700">
             <div className="relative inline-flex items-center justify-center group">
-              <div className="absolute inset-0 bg-primary/20 blur-[30px] rounded-full scale-125 opacity-40" />
-              <div className="relative p-1 bg-gradient-to-tr from-primary/80 to-primary/30 rounded-full shadow-lg animate-float">
-                <div className="bg-white dark:bg-slate-900 rounded-full p-0.5 overflow-hidden flex items-center justify-center w-18 h-18 sm:w-22 sm:h-22">
+              <div className="absolute inset-0 scale-125 rounded-full bg-[#e5c887]/25 opacity-50 blur-[30px] dark:bg-[#b89a62]/20" />
+              <div className="relative rounded-full bg-gradient-to-tr from-[#b89a62] via-[#fff0c7] to-[#927442] p-1 shadow-[0_10px_35px_rgba(31,45,68,0.16)] animate-float">
+                <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 dark:bg-slate-900 sm:h-40 sm:w-40">
                   <Image 
                     src={insigniaUrl} 
                     alt="Insignia EECH" 
-                    width={88} 
-                    height={88} 
+                    width={144}
+                    height={144}
                     className="rounded-full object-cover w-full h-full opacity-95"
                     priority
                   />
@@ -143,16 +121,16 @@ export default function HomePage() {
               </div>
             </div>
             
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-center gap-2 text-primary/40">
+            <div className="space-y-1">
+              <div className="flex items-center justify-center gap-2 text-[#a17d3e]/80">
                 <div className="h-px w-5 bg-current" />
                 <span className="text-[9px] font-black tracking-[0.25em] uppercase">Oficial</span>
                 <div className="h-px w-5 bg-current" />
               </div>
-              <h1 className="text-4xl sm:text-5xl font-cursive text-slate-900 dark:text-white leading-tight drop-shadow-sm flex items-center justify-center gap-2">
-                Himnario <span className="text-primary font-cursive text-3xl sm:text-4xl">EECH</span>
+              <h1 className="flex items-center justify-center gap-1.5 text-[2rem] leading-none font-cursive text-slate-900 drop-shadow-sm dark:text-white sm:gap-2 sm:text-5xl">
+                Himnario <span className="font-cursive text-[1.8rem] text-[#55728f] dark:text-[#a9c5e3] sm:text-4xl">EECH</span>
               </h1>
-              <p className="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 font-bold tracking-[0.3em] uppercase opacity-75">
+              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#6f8eaf] dark:text-[#a9c5e3] sm:text-[10px]">
                 Ejército Evangélico de Chile
               </p>
               
@@ -160,14 +138,14 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => openChurchSelector()}
-                  className="relative z-20 group flex justify-center items-center gap-1.5 mt-2 px-3.5 py-1.5 bg-primary/10 hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30 rounded-full w-max mx-auto border border-primary/25 shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer touch-manipulation"
+                  className="relative z-20 group mx-auto mt-2 flex w-max cursor-pointer touch-manipulation items-center justify-center gap-1.5 rounded-full border border-[#d8c99e]/80 bg-white/75 px-3.5 py-1.5 shadow-[0_4px_14px_rgba(31,45,68,0.08)] transition-all duration-300 hover:scale-105 hover:border-[#b89a62] hover:bg-[#fffdf8] active:scale-95 dark:border-[#806e48] dark:bg-slate-900/75 dark:hover:bg-slate-800"
                   title="Toca para cambiar de iglesia"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-primary animate-pulse group-hover:scale-110 transition-transform" />
-                  <span className="text-[10px] sm:text-xs font-black tracking-wider uppercase text-primary">
+                  <MapPin className="h-3.5 w-3.5 text-[#55728f] transition-transform group-hover:scale-110" />
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#55728f] dark:text-[#a9c5e3] sm:text-xs">
                     {currentChurch.name}
                   </span>
-                  <span className="text-[8px] font-bold text-primary/70 uppercase tracking-widest ml-1 bg-primary/15 px-1.5 py-0.5 rounded-full group-hover:bg-primary/25">
+                  <span className="ml-1 rounded-full bg-[#eee5d1] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-widest text-[#8d6d36] transition-colors group-hover:bg-[#e6d5b2] dark:bg-[#393321] dark:text-[#e5c887]">
                     Cambiar
                   </span>
                 </button>
@@ -179,18 +157,16 @@ export default function HomePage() {
             <GlobalSearch />
           </div>
 
-          <div className="w-full max-w-md">
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+          <div className="w-[90%] max-w-[580px]">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
               {navigationItems.map((item) => (
                 <div key={item.title} className="animate-in fade-in zoom-in-95 duration-500" style={{ animationDelay: item.delay }}>
-                  <Link href={item.href} className="group block h-full">
-                    <Card className="h-full bg-white/75 dark:bg-white/[0.04] backdrop-blur-xl hover:bg-white/95 dark:hover:bg-white/[0.08] transition-all duration-300 hover:-translate-y-1 active:scale-95 overflow-hidden relative group rounded-2xl border border-white/70 dark:border-white/10 shadow-sm hover:shadow-md">
-                      <div className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-15 group-hover:opacity-40 transition-opacity duration-300`} />
-                      <CardContent className="flex flex-col items-center justify-center p-3.5 sm:p-4 text-center h-full min-h-[96px] sm:min-h-[108px] relative z-10">
-                        <div className={`p-2.5 sm:p-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm group-hover:shadow-md rounded-2xl group-hover:scale-110 transition-all duration-300 ring-1 ring-black/5 dark:ring-white/10 mb-2`}>
-                          <item.icon className={`h-5 w-5 sm:h-6 sm:w-6 ${item.iconColor}`} />
-                        </div>
-                        <h3 className="font-bold text-[11px] sm:text-xs uppercase tracking-wider font-body text-slate-800 dark:text-slate-100 group-hover:text-primary transition-colors leading-tight">
+                  <Link href={item.href} className="group block h-full rounded-[1.35rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    <Card className={`relative h-full min-h-[76px] overflow-hidden rounded-[1.2rem] border shadow-[0_8px_22px_-9px_rgba(31,45,68,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b89a62]/70 hover:shadow-[0_14px_28px_-10px_rgba(31,45,68,0.28)] active:scale-[0.97] sm:min-h-[140px] sm:rounded-[1.35rem] ${item.color}`}>
+                      <div className={`pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent ${item.title === "Especiales" ? "from-white/10" : "from-white/45"}`} />
+                      <CardContent className="relative z-10 flex h-full min-h-[76px] flex-col items-center justify-center gap-1.5 p-1.5 text-center sm:min-h-[140px] sm:gap-3 sm:p-3">
+                        <item.icon className={`h-7 w-7 drop-shadow-[0_3px_2px_rgba(15,23,42,0.22)] transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10 ${item.iconColor}`} strokeWidth={1.7} />
+                        <h3 className={`font-body text-[9px] font-bold uppercase leading-tight tracking-wide transition-colors sm:text-[13px] ${item.title === "Especiales" ? "text-white" : "text-slate-800 dark:text-slate-100"}`}>
                           {item.title}
                         </h3>
                       </CardContent>
@@ -201,26 +177,13 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <HelpRequestDialog />
-          </div>
-          
-          <footer className="w-full text-center space-y-3 sm:space-y-4 animate-in fade-in duration-700 pt-1 pb-4">
-            <div className="flex flex-col items-center gap-3">
-              <div className="flex items-center justify-center gap-3">
-                <InstallPWAButton />
-                <SettingsDialog />
+          <footer className="w-full animate-in fade-in duration-700">
+            <div className="flex w-full flex-nowrap items-center justify-center gap-1.5">
+              <div className="shrink-0 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                <HelpRequestDialog />
               </div>
-              
-              <div className="space-y-1">
-                <p className="text-[10px] sm:text-xs font-headline italic font-bold text-primary/60">
-                  "Alabaré a Jehová en mi vida"
-                </p>
-                <p className="text-[8px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.25em]">Iglesia Ejército Evangélico de Chile</p>
-                <p className="text-[7px] font-black text-primary/30 uppercase tracking-[0.1em] border border-primary/5 rounded-full px-3 py-0.5 inline-block">
-                  PF - TODOS LOS DERECHOS RESERVADOS 2026
-                </p>
-              </div>
+              <InstallPWAButton />
+              <SettingsDialog />
             </div>
           </footer>
         </main>

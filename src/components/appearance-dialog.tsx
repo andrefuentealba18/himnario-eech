@@ -34,7 +34,7 @@ const atmospheres: Atmosphere[] = [
   { id: 'love', name: 'Rosa de Sarón', desc: 'Dulzura eterna y curvas suaves', color: 'rose', design: 'grid', icon: Heart, previewColor: 'bg-rose-500', styleName: 'Elegante' },
 ];
 
-export function AppearanceDialog() {
+export function AppearanceDialog({ compact = false }: { compact?: boolean }) {
   const { colorTheme, design, setAtmosphere, displayMode, setDisplayMode } = useAppearance();
   
   const insigniaUrl = (PlaceHolderImages || []).find(img => img.id === 'eech-insignia')?.imageUrl || 'https://i.postimg.cc/bNZNNhmG/606348111-1237680331839203-2151282478766843505-n.jpg';
@@ -45,10 +45,14 @@ export function AppearanceDialog() {
     <Dialog>
       <DialogTrigger asChild>
         <button 
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 dark:bg-white/5 backdrop-blur-md border border-slate-200/50 dark:border-white/10 shadow-sm text-slate-600 dark:text-slate-300 hover:text-primary transition-all font-bold uppercase tracking-tighter text-[10px] active:scale-95 group"
+          aria-label="Cambiar apariencia"
+          title="Cambiar apariencia"
+          className={compact
+            ? "group flex h-10 w-10 items-center justify-center rounded-full border border-[#d8c99e]/70 bg-white/85 text-[#526176] shadow-[0_4px_16px_rgba(31,45,68,0.12)] backdrop-blur-md transition-all hover:border-[#b89a62] hover:text-[#9a722c] active:scale-95 dark:border-[#806e48] dark:bg-slate-900/75 dark:text-slate-300"
+            : "flex items-center gap-2 rounded-full border border-slate-200/50 bg-white/40 px-4 py-2 text-[10px] font-bold uppercase tracking-tighter text-slate-600 shadow-sm backdrop-blur-md transition-all hover:text-primary active:scale-95 group dark:border-white/10 dark:bg-white/5 dark:text-slate-300"}
         >
-          <Palette className="h-4 w-4 text-primary group-hover:rotate-12 transition-transform" />
-          <span>Apariencia</span>
+          <Palette className={`h-4 w-4 transition-transform group-hover:rotate-12 ${compact ? "text-[#9a722c]" : "text-primary"}`} />
+          {!compact && <span>Apariencia</span>}
         </button>
       </DialogTrigger>
       <DialogContent className="w-[95vw] sm:max-w-3xl border border-white/20 dark:border-slate-800 shadow-[0_30px_100px_-20px_rgba(0,0,0,0.5)] rounded-[3rem] overflow-hidden p-0 max-h-[90vh] outline-none flex flex-col md:flex-row bg-white/95 dark:bg-slate-950/95 backdrop-blur-3xl">

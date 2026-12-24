@@ -5,6 +5,8 @@ import { SpecialOccasionDetailClient } from '@/components/special-occasion-detai
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 
+export const dynamic = 'force-dynamic';
+
 function SpecialPageFallback() {
   return (
     <div className="flex flex-col min-h-screen bg-background">

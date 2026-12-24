@@ -27,6 +27,7 @@ export function RepertoirePrintClient({ repertoireId }: RepertoirePrintClientPro
   const { youthChoirs, isLoaded: ycLoaded } = useYouthChoirs();
   
   const [directRepertoire, setDirectRepertoire] = useState<Repertoire | null>(null);
+  const [allLoaded, setAllLoaded] = useState(false);
   const localRepertoire = getRepertoireById(repertoireId);
   const repertoire = localRepertoire || directRepertoire;
 
@@ -39,13 +40,12 @@ export function RepertoirePrintClient({ repertoireId }: RepertoirePrintClientPro
   }, [localRepertoire, repertoireId, fetchRepertoireDirectly]);
 
   useEffect(() => {
-    if (rLoaded && hLoaded && pLoaded && cLoaded && ycLoaded && repertoire) {
-      setAllLoaded(true);
-      const timer = setTimeout(() => {
-        window.print();
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
+    if (!rLoaded || !hLoaded || !pLoaded || !cLoaded || !ycLoaded) return;
+    setAllLoaded(true);
+    if (!repertoire) return;
+
+    const timer = setTimeout(() => window.print(), 1000);
+    return () => clearTimeout(timer);
   }, [rLoaded, hLoaded, pLoaded, cLoaded, ycLoaded, repertoire]);
 
   if (!allLoaded) {

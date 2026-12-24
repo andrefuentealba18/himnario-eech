@@ -30,6 +30,8 @@ const isNewSong = (createdAt: any) => {
   return diffInDays <= 1;
 };
 
+export { isNewSong };
+
 export function PraiseListClient({ praises }: PraiseListClientProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const deferredSearchTerm = useDeferredValue(searchTerm);

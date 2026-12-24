@@ -4,6 +4,8 @@ import { useParams } from 'next/navigation';
 import { RepertoireDetailClient } from '@/components/repertoire-detail-client';
 import { Suspense } from 'react';
 
+export const dynamic = 'force-dynamic';
+
 function RepertoirePageContent() {
   const params = useParams();
   const id = params?.id as string;

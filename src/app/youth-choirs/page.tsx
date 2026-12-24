@@ -23,6 +23,9 @@ import { Card, CardContent } from '@/components/ui/card';
 import type { GroupType } from '@/lib/youth-choirs';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { PraiseLibraryDrawer } from '@/components/praise-library-drawer';
+
+export const dynamic = 'force-dynamic';
 
 const groupsConfig: { name: GroupType; icon: any; color: string; iconColor: string; lasTorresImageUrl?: string; imgClass?: string }[] = [
   { name: "Coro Juventud", icon: Users, color: "bg-blue-500/10 dark:bg-blue-500/20", iconColor: "text-blue-600 dark:text-blue-400", lasTorresImageUrl: "https://i.postimg.cc/bvk974Xp/IMG_2532.jpg" },
@@ -271,11 +274,12 @@ export default function YouthChoirsIndexPage() {
         initialGroup={selectedGroup || undefined}
       />
        <AddYouthChoirsDialog
-        open={isMultiYouthChoirDialogOpen}
-        onOpenChange={handleMultiOpenChange}
-        onYouthChoirsAdded={addYouthChoirs}
-        initialGroup={selectedGroup || undefined}
-      />
+         open={isMultiYouthChoirDialogOpen}
+         onOpenChange={handleMultiOpenChange}
+         onYouthChoirsAdded={addYouthChoirs}
+         initialGroup={selectedGroup || undefined}
+       />
+      <PraiseLibraryDrawer />
     </>
   );
 }

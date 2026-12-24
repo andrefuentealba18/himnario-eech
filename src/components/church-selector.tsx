@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useChurch, Church, canonicalDistrict } from '@/context/church-context';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { MapPin, Plus, Search, Info, AlertCircle, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -81,10 +81,10 @@ export function ChurchSelector() {
   };
 
   return (
-    <div className="fixed inset-0 z-[190] bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-4">
+    <div className="fixed inset-0 z-[190] overflow-y-auto bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-2 sm:p-4 md:max-lg:top-8 md:max-lg:left-[27px]">
       <div className="absolute inset-0 bg-gradient-to-br from-blue-100/40 via-transparent to-amber-50/40 dark:from-blue-900/20 dark:to-amber-900/10 pointer-events-none" />
       
-      <Card className="w-full max-w-md relative z-10 shadow-2xl border-white/20 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-500">
+      <Card className="w-full max-w-md max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col relative z-10 shadow-2xl border-blue-100/80 dark:border-slate-700/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl rounded-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-500">
         {currentChurch && (
           <Button
             type="button"
@@ -97,19 +97,16 @@ export function ChurchSelector() {
             <X className="h-5 w-5" />
           </Button>
         )}
-        <CardHeader className="text-center space-y-3 pt-7 pb-3">
-          <div className="mx-auto bg-primary/10 w-14 h-14 rounded-full flex items-center justify-center mb-1">
-            <MapPin className="h-7 w-7 text-primary" />
+        <CardHeader className="shrink-0 text-center space-y-2 pt-4 pb-2">
+          <div className="mx-auto bg-gradient-to-br from-blue-500 to-indigo-600 w-11 h-11 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/25 ring-4 ring-blue-100 dark:ring-blue-900/50">
+            <MapPin className="h-5 w-5 text-white" />
           </div>
-          <CardTitle className="text-2xl font-black uppercase tracking-tight">Selecciona tu Iglesia</CardTitle>
-          <CardDescription className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Cada congregación tiene sus repertorios y alabanzas independientes
-          </CardDescription>
+          <CardTitle className="text-xl font-black uppercase tracking-tight text-slate-800 dark:text-white">Selecciona tu Iglesia</CardTitle>
         </CardHeader>
         
-        <CardContent className="space-y-4 px-6">
+        <CardContent className="min-h-0 flex-1 overflow-y-auto space-y-3 px-4 py-1">
           {!isCreating ? (
-            <div className="space-y-4">
+            <div className="space-y-3">
               
               {currentChurch && (
                 <div className="p-3.5 rounded-2xl bg-gradient-to-r from-blue-500/10 to-indigo-500/10 border border-blue-500/20 text-center space-y-1.5 shadow-sm">
@@ -140,14 +137,11 @@ export function ChurchSelector() {
               )}
 
               {!currentChurch && (
-                <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 p-3.5 rounded-xl flex gap-3 text-left">
-                  <Info className="h-5 w-5 text-blue-500 shrink-0 mt-0.5" />
-                  <div className="space-y-1">
-                    <p className="text-xs font-bold text-blue-800 dark:text-blue-300 uppercase tracking-wider">Nueva Función</p>
-                    <p className="text-[11px] text-blue-600 dark:text-blue-400 leading-relaxed">
-                      Las iglesias EECH ahora están separadas. Elige tu congregación en la lista para entrar, o presiona <strong>"Crear nueva iglesia"</strong> si aún no está registrada.
-                    </p>
-                  </div>
+                <div className="flex items-center justify-center gap-2.5 rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50 via-white to-blue-50 px-3 py-3 text-center shadow-sm dark:border-blue-800/70 dark:from-blue-950/50 dark:via-slate-900 dark:to-indigo-950/40">
+                  <Info className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-300" />
+                  <p className="text-[11px] font-black uppercase tracking-wider text-blue-800 dark:text-blue-200">
+                    Contenido independiente por iglesia
+                  </p>
                 </div>
               )}
               
@@ -157,21 +151,21 @@ export function ChurchSelector() {
                   placeholder="Buscar iglesia o distrito..." 
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-9 bg-black/5 dark:bg-white/5 border-none h-11 rounded-xl text-sm"
+                  className="pl-9 border border-slate-200/80 bg-white/90 shadow-sm dark:border-slate-700 dark:bg-slate-950/50 h-10 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-blue-500/30"
                 />
               </div>
               
-              <div className="max-h-[35vh] overflow-y-auto space-y-2 pr-2 custom-scrollbar">
+              <div className="max-h-[30vh] overflow-y-auto space-y-2 pr-2 custom-scrollbar">
                 {sortedDistricts.map(district => (
-                  <div key={district} className="space-y-1.5 mb-3">
-                    <h3 className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest pl-2">
+                  <div key={district} className="space-y-1 mb-2">
+                    <h3 className="text-[10px] font-black text-blue-700/70 dark:text-blue-300/70 uppercase tracking-widest pl-2">
                       {district}
                     </h3>
                     {groupedChurches[district].map(church => (
                       <Button 
                         key={church.id} 
                         variant="outline" 
-                        className="w-full justify-start rounded-xl border-slate-200 dark:border-slate-800 hover:bg-primary/5 hover:border-primary/30 hover:text-primary transition-all font-bold text-left whitespace-normal h-auto py-2.5 px-3 text-sm"
+                        className="w-full justify-start rounded-xl border-slate-200/80 bg-white/70 dark:border-slate-800 dark:bg-slate-900/70 hover:bg-blue-50 dark:hover:bg-blue-950/30 hover:border-blue-300 dark:hover:border-blue-800 hover:text-blue-700 dark:hover:text-blue-300 hover:shadow-sm transition-all font-bold text-left whitespace-normal h-auto py-2 px-3 text-sm"
                         onClick={() => {
                           setCurrentChurch(church);
                         }}
@@ -260,21 +254,21 @@ export function ChurchSelector() {
           )}
         </CardContent>
         
-        <CardFooter className="bg-slate-50 dark:bg-slate-950/50 p-6 flex flex-col gap-3">
+        <CardFooter className="shrink-0 bg-blue-50/50 dark:bg-slate-950/50 p-4 pt-3 flex flex-col gap-2">
           {!isCreating ? (
             <Button 
               variant="default" 
-              className="w-full rounded-xl h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold shadow-lg"
+              className="w-full rounded-xl h-10 bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg shadow-blue-500/20"
               onClick={() => { setIsCreating(true); setErrorMessage(null); }}
             >
-              <Plus className="mr-2 h-5 w-5" />
+              <Plus className="mr-2 h-4 w-4" />
               Crear nueva iglesia
             </Button>
           ) : (
             <>
               <Button 
                 variant="default" 
-                className="w-full rounded-xl h-12 bg-primary text-white font-bold shadow-lg shadow-primary/30"
+                className="w-full rounded-xl h-10 bg-primary text-white font-bold shadow-lg shadow-primary/30"
                 onClick={handleCreate}
                 disabled={!newChurchName.trim() || !newChurchDistrict.trim() || !creatorName.trim() || !creatorEmail.trim()}
               >
@@ -282,7 +276,7 @@ export function ChurchSelector() {
               </Button>
               <Button 
                 variant="ghost" 
-                className="w-full rounded-xl h-12 font-bold"
+                className="w-full rounded-xl h-10 font-bold"
                 onClick={() => { 
                   setIsCreating(false); 
                   setErrorMessage(null);

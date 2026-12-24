@@ -49,7 +49,7 @@ type FormData = z.infer<typeof hymnSchema>;
 
 interface EditHymnDialogProps {
   children: React.ReactNode;
-  hymn: Hymn;
+  hymn: Omit<Hymn, 'id'>;
   onHymnUpdated: (updatedData: Omit<Hymn, 'id' | 'number'>) => void;
   onSaveComplete?: () => void;
 }

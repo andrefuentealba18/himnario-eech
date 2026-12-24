@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { verifyAdminPin } from '@/lib/admin-auth';
 import { Settings, Edit, Trash2, ShieldCheck } from 'lucide-react';
 import { useChurch } from '@/context/church-context';
 import { EditYouthChoirDialog } from './edit-youth-choir-dialog';
@@ -62,21 +63,33 @@ export function YouthChoirAdminActions({ youthChoir, onDelete, onUpdate }: Youth
     defaultValues: { password: '' },
   });
 
-  function onPasswordSubmit(values: z.infer<typeof passwordSchema>) {
-    if (values.password === '4002') {
+  async function onPasswordSubmit(values: z.infer<typeof passwordSchema>) {
+    try {
+      const isAuthorized = await verifyAdminPin(values.password);
+      if (!isAuthorized) {
+        toast({
+          variant: 'destructive',
+          title: 'Contraseña Incorrecta',
+          description: 'Por favor, inténtalo de nuevo.',
+        });
+        return;
+      }
+
       toast({ 
         title: '🔓 Desbloqueado',
         className: 'fixed right-4 top-4 bg-emerald-500 text-white rounded-full flex items-center justify-center px-4 py-2 text-xs font-black border-none shadow-2xl z-[100] !m-0'
       });
       setIsAuthenticated(true);
-    } else {
+    } catch (error) {
+      console.error('Could not authenticate admin:', error);
       toast({
         variant: 'destructive',
-        title: 'Contraseña Incorrecta',
-        description: 'Por favor, inténtalo de nuevo.',
+        title: 'No se pudo validar la clave',
+        description: 'La seguridad de Administración aún no está configurada.',
       });
+    } finally {
+      form.reset();
     }
-    form.reset();
   }
 
   const handleOpenChange = (open: boolean) => {
@@ -112,30 +125,18 @@ export function YouthChoirAdminActions({ youthChoir, onDelete, onUpdate }: Youth
       </DialogTrigger>
       <DialogContent className={isAuthenticated ? "sm:max-w-lg rounded-[2.5rem]" : "w-[95vw] max-w-[360px] rounded-[3rem] p-0 border border-white/20 dark:border-slate-800 shadow-[0_0_60px_rgba(0,0,0,0.15)] bg-white/80 dark:bg-slate-950/80 backdrop-blur-3xl overflow-hidden"} onCloseAutoFocus={(e) => e.preventDefault()}>
         {!isAuthenticated ? (
-          <div className="p-8 sm:p-10 relative z-10">
-            <div className="absolute inset-0 pointer-events-none">
-              <div className="absolute -top-32 -right-32 w-64 h-64 bg-primary/20 rounded-full blur-[80px]" />
-              <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-cyan-400/20 rounded-full blur-[80px]" />
-            </div>
-            
-            <DialogHeader className="text-center space-y-6 relative">
-              <div className="relative mx-auto w-fit">
-                <div className="absolute inset-0 bg-primary/40 blur-[40px] rounded-full scale-150 animate-pulse duration-1000" />
-                <div className="relative p-5 bg-gradient-to-tr from-primary via-blue-500 to-cyan-400 rounded-[1.5rem] rotate-3 shadow-[0_10px_40px_-5px_rgba(0,0,0,0.4)] transition-transform hover:rotate-6">
-                  <ShieldCheck className="h-10 w-10 text-white -rotate-3" />
-                </div>
+          <div className="p-6 text-center">
+            <DialogHeader className="text-center space-y-3 mb-4">
+              <div className="mx-auto w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                <ShieldCheck className="h-6 w-6 text-slate-600 dark:text-slate-300" />
               </div>
-              <div className="space-y-2">
-                <DialogTitle className="text-2xl font-black uppercase tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-slate-900 to-slate-500 dark:from-white dark:to-slate-400">
-                  Acceso Seguro
-                </DialogTitle>
-                <DialogDescription className="text-[10px] font-bold tracking-[0.3em] text-slate-500 dark:text-slate-400 uppercase">
-                  Clave Maestra
-                </DialogDescription>
-              </div>
+              <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-white">Acceso de Administrador</DialogTitle>
+              <DialogDescription className="text-sm text-slate-500 dark:text-slate-400">
+                Ingresa la contraseña para continuar
+              </DialogDescription>
             </DialogHeader>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onPasswordSubmit)} className="space-y-8 py-8 relative">
+              <form onSubmit={form.handleSubmit(onPasswordSubmit)} className="space-y-4 text-center">
                 <FormField
                   control={form.control}
                   name="password"
@@ -143,20 +144,20 @@ export function YouthChoirAdminActions({ youthChoir, onDelete, onUpdate }: Youth
                     <FormItem>
                       <FormLabel className="sr-only">Contraseña</FormLabel>
                       <FormControl>
-                        <Input 
-                          type="password" 
-                          placeholder="••••" 
-                          {...field} 
-                          className="text-center tracking-[1em] font-black h-14 text-xl rounded-2xl border-0 bg-black/5 dark:bg-white/5 focus:bg-white dark:focus:bg-slate-900 focus:ring-4 focus:ring-primary/20 backdrop-blur-md shadow-inner transition-all hover:bg-black/10 dark:hover:bg-white/10" 
-                          autoFocus 
+                        <Input
+                          type="password"
+                          placeholder="Contraseña"
+                          {...field}
+                          className="h-11 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-center tracking-widest"
+                          autoFocus
                         />
                       </FormControl>
-                      <FormMessage className="text-center font-bold text-xs" />
+                      <FormMessage className="text-center text-xs" />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full rounded-[2rem] h-16 font-black text-lg uppercase tracking-widest bg-gradient-to-r from-primary to-blue-600 focus:ring-4 focus:ring-primary/50 text-white hover:scale-[1.02] active:scale-95 transition-all shadow-[0_15px_30px_-5px_rgba(0,0,0,0.3)]">
-                  Desbloquear
+                <Button type="submit" className="w-full h-11 rounded-lg font-medium">
+                  Ingresar
                 </Button>
               </form>
             </Form>

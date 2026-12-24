@@ -2,6 +2,8 @@ import { Suspense } from 'react';
 import { HymnDetailClient } from '@/components/hymn-detail-client';
 import { hymns as initialHymns } from '@/lib/hymns-initial';
 
+export const dynamic = 'force-dynamic';
+
 export const dynamicParams = true;
 
 export function generateStaticParams() {

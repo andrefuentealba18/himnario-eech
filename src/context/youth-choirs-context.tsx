@@ -241,6 +241,7 @@ export function YouthChoirsProvider({ children }: { children: ReactNode }) {
   
   const updateYouthChoir = useCallback(async (youthChoirId: string, newYouthChoirData: Omit<YouthChoir, 'id'>): Promise<{ success: boolean; error?: string }> => {
     if (!firestore) return { success: false, error: 'firestore_unavailable' };
+    if (!currentChurch) return { success: false, error: 'no_church_selected' };
     
     const docRef = doc(firestore, 'churches', currentChurch.id, 'youth-choirs', youthChoirId);
     setDoc(docRef, removeUndefined(newYouthChoirData), { merge: true })

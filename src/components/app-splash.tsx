@@ -4,27 +4,10 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Music2, Sparkles } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { splashVerses } from '@/lib/splash-verses';
 import styles from './app-splash.module.css';
 
-const verses = [
-  {
-    text: 'Alabaré a Jehová en mi vida; cantaré a mi Dios mientras exista.',
-    reference: 'Salmos 104:33',
-  },
-  {
-    text: 'Cantadle un cántico nuevo; cantad a Jehová, toda la tierra.',
-    reference: 'Salmos 96:1',
-  },
-  {
-    text: 'Alegrémonos y regocijémonos en él; démosle alabanza.',
-    reference: 'Salmos 118:24',
-  },
-  {
-    text: 'Todo lo que tenga aliento, alabad a Jehová.',
-    reference: 'Salmos 150:6',
-  },
-];
-
+type SplashVerse = (typeof splashVerses)[number];
 const lastVerseKey = 'himnario-last-splash-verse';
 
 const insigniaUrl = PlaceHolderImages.find((image) => image.id === 'eech-insignia')?.imageUrl
@@ -32,22 +15,34 @@ const insigniaUrl = PlaceHolderImages.find((image) => image.id === 'eech-insigni
 
 export function AppSplash({ onFinish }: { onFinish: () => void }) {
   const [stage, setStage] = useState<'brand' | 'verse' | 'done'>('brand');
-  const [verseIndex, setVerseIndex] = useState(0);
+  const [verse, setVerse] = useState<SplashVerse | null>(null);
 
   useEffect(() => {
-    const savedIndex = window.localStorage.getItem(lastVerseKey);
-    const previousIndex = savedIndex === null ? null : Number(savedIndex);
-    const hasPreviousIndex = previousIndex !== null
-      && Number.isInteger(previousIndex)
-      && previousIndex >= 0
-      && previousIndex < verses.length;
-    const availableIndexes = verses
-      .map((_, index) => index)
-      .filter((index) => !hasPreviousIndex || index !== previousIndex);
-    const nextIndex = availableIndexes[Math.floor(Math.random() * availableIndexes.length)] ?? 0;
+    const firstVerse = splashVerses[0];
+    if (!firstVerse) {
+      console.error('No hay versículos disponibles para la animación.');
+      return;
+    }
 
-    window.localStorage.setItem(lastVerseKey, String(nextIndex));
-    setVerseIndex(nextIndex);
+    let previousReference: string | null = null;
+    try {
+      previousReference = window.localStorage.getItem(lastVerseKey);
+    } catch (error) {
+      console.warn('No se pudo leer el último versículo mostrado.', error);
+    }
+
+    const availableVerses = splashVerses.filter(
+      (candidate) => candidate.reference !== previousReference,
+    );
+    const nextVerse =
+      availableVerses[Math.floor(Math.random() * availableVerses.length)] ?? firstVerse;
+    setVerse(nextVerse);
+
+    try {
+      window.localStorage.setItem(lastVerseKey, nextVerse.reference);
+    } catch (error) {
+      console.warn('No se pudo guardar el último versículo mostrado.', error);
+    }
   }, []);
 
   useEffect(() => {
@@ -66,8 +61,6 @@ export function AppSplash({ onFinish }: { onFinish: () => void }) {
     const timer = setTimeout(onFinish, 650);
     return () => clearTimeout(timer);
   }, [stage, onFinish]);
-
-  const verse = verses[verseIndex];
 
   return (
     <div className={styles.scene} aria-label="Animación de bienvenida">
@@ -117,7 +110,7 @@ export function AppSplash({ onFinish }: { onFinish: () => void }) {
       </header>
 
       <main className={styles.content}>
-        {stage === 'brand' && (
+        {stage !== 'done' && (
           <section key="brand" className={styles.brandStage}>
             <p className={styles.subtitle}>TU HIMNARIO DIGITAL</p>
 
@@ -148,10 +141,18 @@ export function AppSplash({ onFinish }: { onFinish: () => void }) {
         )}
 
         {stage === 'verse' && (
-          <section key={`verse-${verseIndex}`} className={styles.verseStage}>
+          <section key="verse" className={styles.verseStage}>
             <div className={styles.verseCard}>
-              <p className={styles.verseText}>“{verse.text}”</p>
-              <p className={styles.verseReference}>{verse.reference}</p>
+              {verse ? (
+                <>
+                  <p className={styles.verseText}>“{verse.text}”</p>
+                  <p className={styles.verseReference}>
+                    Reina-Valera 1909 · {verse.reference}
+                  </p>
+                </>
+              ) : (
+                <p className={styles.verseText} role="status">Preparando versículo…</p>
+              )}
             </div>
           </section>
         )}

@@ -2,6 +2,8 @@ import { Suspense } from 'react';
 import { AdminPanel } from '@/components/admin-panel';
 import { Skeleton } from '@/components/ui/skeleton';
 
+export const dynamic = 'force-dynamic';
+
 function AdminPageFallback() {
   return (
     <div className="w-full max-w-4xl mx-auto">

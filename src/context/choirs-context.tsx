@@ -97,33 +97,35 @@ export function ChoirsProvider({ children }: { children: ReactNode }) {
   }, [allData]);
 
   useEffect(() => {
-    if (!!firestore && !isLoading && allData?.length === 0) {
-      const migrationFlag = 'choirs_migrated_v2';
-      if (localStorage.getItem(migrationFlag)) return;
+    if (!firestore || !currentChurch || isLoading || allData?.length !== 0) return;
+    const isLasTorres = currentChurch.id === 'eech-las-torres' || currentChurch.name.toLowerCase().includes('las torres');
+    if (!isLasTorres) return;
 
-      console.log('Migrating initial choirs...');
-      const migrateInBatches = async () => {
-        try {
-          const chunkSize = 400;
-          for (let i = 0; i < initialChoirs.length; i += chunkSize) {
-            const chunk = initialChoirs.slice(i, i + chunkSize);
-            const batch = writeBatch(firestore!);
-            chunk.forEach((choir) => {
-              const id = slugify(choir.title);
-              const docRef = doc(firestore!, 'choirs', id);
-              batch.set(docRef, removeUndefined({ ...choir, status: 'approved', createdAt: serverTimestamp() }));
-            });
-            await batch.commit();
-          }
-          localStorage.setItem(migrationFlag, 'true');
-        } catch (error) {
-          console.error("Error migrating choirs:", error);
+    const migrationFlag = `choirs_migrated_v3_${currentChurch.id}`;
+    if (localStorage.getItem(migrationFlag)) return;
+
+    console.log('Migrating initial choirs for Las Torres...');
+    const migrateInBatches = async () => {
+      try {
+        const chunkSize = 400;
+        for (let i = 0; i < initialChoirs.length; i += chunkSize) {
+          const chunk = initialChoirs.slice(i, i + chunkSize);
+          const batch = writeBatch(firestore);
+          chunk.forEach((choir) => {
+            const id = slugify(choir.title);
+            const docRef = doc(firestore, 'churches', currentChurch.id, 'choirs', id);
+            batch.set(docRef, removeUndefined({ ...choir, status: 'approved', createdAt: serverTimestamp() }));
+          });
+          await batch.commit();
         }
-      };
+        localStorage.setItem(migrationFlag, 'true');
+      } catch (error) {
+        console.error("Error migrating choirs:", error);
+      }
+    };
 
-      migrateInBatches();
-    }
-  }, [isLoading, allData, firestore]);
+    migrateInBatches();
+  }, [isLoading, allData, firestore, currentChurch]);
   
   const addChoir = useCallback(async (newChoirData: Omit<Choir, 'id'>) => {
     if (!firestore || !currentChurch) return { success: false };
@@ -227,23 +229,26 @@ export function ChoirsProvider({ children }: { children: ReactNode }) {
   
   const updateChoir = useCallback(async (choirId: string, newChoirData: Omit<Choir, 'id'>): Promise<{ success: boolean; error?: string }> => {
     if (!firestore) return { success: false, error: 'firestore_unavailable' };
+    if (!currentChurch) return { success: false, error: 'no_church_selected' };
     
     const docRef = doc(firestore, 'churches', currentChurch.id, 'choirs', choirId);
-    setDoc(docRef, removeUndefined(newChoirData), { merge: true })
-      .catch((error) => {
-        console.error("Error updating choir:", error);
-        errorEmitter.emit('permission-error', new FirestorePermissionError({
-          path: docRef.path,
-          operation: 'update',
-          requestResourceData: newChoirData
-        }));
-      });
-    return { success: true };
+    try {
+      await setDoc(docRef, removeUndefined(newChoirData), { merge: true });
+      return { success: true };
+    } catch (error) {
+      console.error("Error updating choir:", error);
+      errorEmitter.emit('permission-error', new FirestorePermissionError({
+        path: docRef.path,
+        operation: 'update',
+        requestResourceData: newChoirData
+      }));
+      return { success: false, error: 'update_failed' };
+    }
   }, [firestore, currentChurch]);
 
   const getChoirById = useCallback((id: string): Choir | undefined => {
-    return allData?.find(p => p.id === id);
-  }, [allData]);
+    return choirs.find(p => p.id === id);
+  }, [choirs]);
 
   const restoreChoirs = useCallback((choirsToRestore: Omit<Choir, 'id'>[]) => {
     if (!firestore || !currentChurch) return;

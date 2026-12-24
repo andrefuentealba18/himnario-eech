@@ -141,6 +141,7 @@ export function HymnsProvider({ children }: { children: ReactNode }) {
 
   const updateHymn = useCallback(async (hymnNumber: number, newHymnData: Omit<Hymn, 'id' | 'number'>): Promise<{ success: boolean; error?: string }> => {
     if (!firestore) return { success: false, error: 'no_firestore' };
+    if (!currentChurch) return { success: false, error: 'no_church_selected' };
     
     const docRef = doc(firestore, 'churches', currentChurch.id, 'hymns', hymnNumber.toString());
     const updateData = { ...newHymnData, number: hymnNumber };
