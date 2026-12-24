@@ -164,7 +164,7 @@ export default function HomePage() {
                   <Link href={item.href} className="group block h-full rounded-[1.35rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                     <Card className={`relative h-full min-h-0 overflow-hidden rounded-[1.2rem] border shadow-[0_8px_22px_-9px_rgba(31,45,68,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b89a62]/70 hover:shadow-[0_14px_28px_-10px_rgba(31,45,68,0.28)] active:scale-[0.97] sm:min-h-[140px] sm:rounded-[1.35rem] ${item.color}`}>
                       <div className={`pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent ${item.title === "Especiales" ? "from-white/10" : "from-white/45"}`} />
-                      <CardContent className="relative z-10 flex h-full min-h-0 flex-row items-center justify-center gap-2 p-2 text-left sm:min-h-[140px] sm:flex-col sm:gap-3 sm:p-3 sm:text-center">
+                      <CardContent className="relative z-10 flex h-full min-h-0 flex-col items-center justify-center gap-2 p-2 text-center sm:min-h-[140px] sm:gap-3 sm:p-3">
                         <item.icon className={`h-8 w-8 drop-shadow-[0_3px_2px_rgba(15,23,42,0.22)] transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10 ${item.iconColor}`} strokeWidth={1.7} />
                         <h3 className={`font-body text-[10px] font-bold uppercase leading-tight tracking-wide transition-colors sm:text-[13px] ${item.title === "Especiales" ? "text-white" : "text-slate-800 dark:text-slate-100"}`}>
                           {item.title}
