@@ -159,7 +159,7 @@ export function AppSplash({ onFinish }: { onFinish: () => void }) {
 
       <footer className={styles.footer}>
         <span />
-        <p>Departamento Coro Juventud</p>
+        <p>Departamento Musical Coro y Juventud</p>
         <span />
       </footer>
     </div>

@@ -463,6 +463,20 @@
 }
 
 @media (max-width: 480px) {
+  .identity {
+    transform: translateY(clamp(12px, 2.8vh, 24px));
+  }
+
+  .content {
+    transform: translateY(clamp(14px, 3.3vh, 28px));
+  }
+
+  .brandStage,
+  .verseStage {
+    position: relative;
+    top: clamp(20px, 3.2vh, 28px);
+  }
+
   .eyebrow {
     margin-bottom: 12px;
     font-size: 8px;
