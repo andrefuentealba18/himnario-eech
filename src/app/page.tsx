@@ -18,7 +18,7 @@ import { useSpecialOccasions } from '@/context/special-occasions-context';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useChurch } from '@/context/church-context';
 import { useEffect, useState } from 'react';
-import { cn } from '@/lib/utils';
+import { AppSplash } from '@/components/app-splash';
 
 const navigationItems = [
   {
@@ -81,25 +81,10 @@ export default function HomePage() {
   const { currentChurch, openChurchSelector } = useChurch();
   
   const [showSplash, setShowSplash] = useState(true);
-  const [isExiting, setIsExiting] = useState(false);
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
     setIsReady(true);
-    
-    // Smooth cinematic exit sequence: trigger exit style first, then unmount
-    const exitTimer = setTimeout(() => {
-      setIsExiting(true);
-    }, 2800);
-
-    const removeTimer = setTimeout(() => {
-      setShowSplash(false);
-    }, 3600);
-
-    return () => {
-      clearTimeout(exitTimer);
-      clearTimeout(removeTimer);
-    };
   }, []);
 
   const isFullySynced = hymnsLoaded && praisesLoaded && choirsLoaded && youthChoirsLoaded && specialOccasionsLoaded && appearanceLoaded;
@@ -108,129 +93,8 @@ export default function HomePage() {
 
   if (showSplash) {
     return (
-      <div 
-        className={cn(
-          "fixed inset-0 z-[200] bg-white dark:bg-[#020617] flex flex-col items-center justify-center overflow-hidden transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
-          isExiting ? "opacity-0 scale-[1.03] pointer-events-none blur-2xl" : "opacity-100 scale-100"
-        )}
-      >
-        
-        {/* Soft, luxury ambient glow in the center */}
-        <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-          <div className="absolute w-[600px] h-[600px] bg-primary/5 dark:bg-primary/10 rounded-full blur-[120px] animate-pulse-slow" />
-          <div className="absolute w-[400px] h-[400px] bg-blue-500/5 dark:bg-blue-600/5 rounded-full blur-[100px] animate-pulse-slow delay-1000" />
-        </div>
-
-        {/* Floating background particles */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-30">
-          <div className="absolute top-[20%] left-[10%] w-1.5 h-1.5 bg-primary/20 dark:bg-primary/40 rounded-full blur-[0.5px] animate-float" style={{ animationDuration: '10s' }} />
-          <div className="absolute top-[60%] left-[85%] w-2 h-2 bg-amber-400/15 dark:bg-amber-400/25 rounded-full blur-[0.5px] animate-float" style={{ animationDuration: '14s', animationDelay: '1.5s' }} />
-          <div className="absolute top-[80%] left-[25%] w-1.5 h-1.5 bg-blue-500/15 dark:bg-blue-500/20 rounded-full blur-[0.5px] animate-float" style={{ animationDuration: '12s', animationDelay: '2.5s' }} />
-        </div>
-
-        <div className="relative z-10 flex flex-col items-center gap-10 text-center px-6 w-full max-w-sm animate-in fade-in zoom-in-95 duration-[1400ms] ease-out">
-          
-          {/* Logo container with high-end dual ring border */}
-          <div className="relative animate-in zoom-in-75 fade-in duration-[1600ms] ease-out fill-mode-both">
-            {/* Elegant outer thin rings */}
-            <div className="absolute inset-[-15px] border border-slate-200 dark:border-white/5 rounded-full animate-spin-slow" style={{ animationDuration: '30s' }} />
-            <div className="absolute inset-[-30px] border border-dashed border-slate-200 dark:border-white/5 rounded-full animate-spin-slow" style={{ animationDuration: '40s', animationDirection: 'reverse' }} />
-            <div className="absolute inset-[-5px] border border-primary/20 dark:border-primary/10 rounded-full animate-pulse-slow" />
-
-            {/* Expanding Pulse Radar Waves */}
-            <div className="absolute top-1/2 left-1/2 w-36 h-36 rounded-full border border-primary/20 dark:border-primary/10 animate-pulse-ring" style={{ animationDelay: '0s' }} />
-            <div className="absolute top-1/2 left-1/2 w-36 h-36 rounded-full border border-amber-400/10 dark:border-amber-400/5 animate-pulse-ring" style={{ animationDelay: '1.2s' }} />
-
-            <div className="relative p-1.5 bg-white/60 dark:bg-slate-900/40 border border-slate-200/50 dark:border-white/10 rounded-full shadow-[0_0_80px_rgba(0,0,0,0.1)] dark:shadow-[0_0_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl animate-float">
-              <div className="bg-white dark:bg-slate-950 rounded-full p-1 overflow-hidden w-36 h-36 flex items-center justify-center relative group">
-                <Image 
-                  src={insigniaUrl} 
-                  alt="EECH Logo" 
-                  width={144}
-                  height={144}
-                  className="rounded-full object-cover w-full h-full opacity-90"
-                  priority
-                />
-                
-                {/* Logo shine sweep overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-[150%] skew-x-[-25deg] animate-shine-sweep pointer-events-none" />
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-6 relative w-full pt-4">
-            {/* Premium Typography Reveal */}
-            <div className="space-y-4">
-              <div className="flex flex-col items-center justify-center">
-                <div className="flex overflow-hidden pb-4">
-                  {"BIENVENIDO".split("").map((letter, i) => (
-                    <span 
-                      key={i} 
-                      className="text-4xl sm:text-5xl font-black font-headline text-slate-950 dark:text-white drop-shadow-[0_8px_16px_rgba(0,0,0,0.05)] dark:drop-shadow-[0_8px_16px_rgba(255,255,255,0.03)] opacity-0 animate-letter-reveal"
-                      style={{ 
-                        animationDelay: `${0.4 + i * 0.08}s` 
-                      }}
-                    >
-                      {letter}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <p 
-                className="text-[10px] text-slate-400 dark:text-slate-500 font-black tracking-[0.4em] uppercase opacity-0 animate-in fade-in slide-in-from-top-2 fill-mode-both"
-                style={{ animationDelay: '1400ms', animationDuration: '1000ms' }}
-              >
-                Himnario Digital EECH
-              </p>
-              
-              {currentChurch && (
-                <div 
-                  className="mt-6 flex justify-center items-center gap-2 px-4 py-2 bg-black/5 dark:bg-white/5 rounded-2xl border border-black/10 dark:border-white/10 backdrop-blur-sm opacity-0 animate-in zoom-in-75 fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both"
-                  style={{ animationDelay: '1800ms' }}
-                >
-                  <MapPin className="h-4 w-4 text-primary animate-bounce" />
-                  <span className="text-[11px] font-black tracking-widest uppercase text-slate-700 dark:text-slate-200">
-                    {currentChurch.name}
-                  </span>
-                </div>
-              )}
-            </div>
-            
-            <div className="animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-[1600ms] fill-mode-both w-full pt-2">
-              <div className="flex flex-col items-center gap-4">
-                
-                {/* Modern Minimalist Loading Dots (Office-style) */}
-                <div className="flex flex-col items-center w-full">
-                  <div className="relative w-64 h-4 overflow-hidden">
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-500 animate-office-dot-1 absolute top-1/2 -translate-y-1/2" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-500 animate-office-dot-2 absolute top-1/2 -translate-y-1/2" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-500 animate-office-dot-3 absolute top-1/2 -translate-y-1/2" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-500 animate-office-dot-4 absolute top-1/2 -translate-y-1/2" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-500 animate-office-dot-5 absolute top-1/2 -translate-y-1/2" />
-                  </div>
-                  <span className="text-[8px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-[0.3em] pt-3 opacity-60">
-                    Cargando
-                  </span>
-                </div>
-                
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Global Branding Footer */}
-        <div className="absolute bottom-12 w-full text-center px-10 animate-in fade-in duration-1000 delay-[2200ms] fill-mode-both">
-          <div className="flex flex-col items-center gap-3">
-            <div className="flex items-center gap-4 opacity-35">
-              <div className="h-[1px] w-6 bg-slate-400 dark:bg-slate-600" />
-              <Sparkles className="h-3.5 w-3.5 text-amber-500/80 animate-pulse" />
-              <div className="h-[1px] w-6 bg-slate-400 dark:bg-slate-600" />
-            </div>
-            <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-[0.8em] ml-[0.8em] drop-shadow-sm">
-              Ejército Evangélico de Chile
-            </span>
-          </div>
-        </div>
+      <div className="fixed inset-0 z-[200]">
+        <AppSplash onFinish={() => setShowSplash(false)} />
       </div>
     );
   }
