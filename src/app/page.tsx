@@ -21,7 +21,8 @@ const navigationItems = [
     href: "/hymns",
     icon: Book,
     color: "border-[#83bce0] bg-gradient-to-br from-[#d8efff] via-[#bfe3fb] to-[#91c9ed] dark:border-sky-300/35 dark:from-[#20384d] dark:via-[#192b3c] dark:to-[#121d2b]",
-    iconColor: "text-[#2e6fa8] dark:text-sky-300",
+    iconColor: "text-white",
+    iconBadge: "home-icon-badge-blue",
     delay: "100ms"
   },
   {
@@ -29,7 +30,8 @@ const navigationItems = [
     href: "/praises",
     icon: Music,
     color: "border-[#b68bd0] bg-gradient-to-br from-[#f3e4fc] via-[#e2c9f3] to-[#c89de4] dark:border-purple-300/35 dark:from-[#382945] dark:via-[#261f34] dark:to-[#171827]",
-    iconColor: "text-[#8052b4] dark:text-purple-300",
+    iconColor: "text-white",
+    iconBadge: "home-icon-badge-purple",
     delay: "150ms"
   },
   {
@@ -37,7 +39,8 @@ const navigationItems = [
     href: "/choirs",
     icon: Mic,
     color: "border-[#db828c] bg-gradient-to-br from-[#ffcbd0] via-[#f7a2ad] to-[#e87989] dark:border-rose-300/35 dark:from-[#452832] dark:via-[#2c202c] dark:to-[#1b1823]",
-    iconColor: "text-[#b34f5b] dark:text-rose-300",
+    iconColor: "text-white",
+    iconBadge: "home-icon-badge-rose",
     delay: "200ms"
   },
   {
@@ -45,7 +48,8 @@ const navigationItems = [
     href: "/youth-choirs",
     icon: Library,
     color: "border-[#d9825d] bg-gradient-to-br from-[#ffe1cf] via-[#ffc0a0] to-[#f49a70] dark:border-orange-300/35 dark:from-[#422d26] dark:via-[#2d2222] dark:to-[#1c1b20]",
-    iconColor: "text-[#b95d38] dark:text-orange-300",
+    iconColor: "text-white",
+    iconBadge: "home-icon-badge-orange",
     delay: "250ms"
   },
   {
@@ -53,7 +57,8 @@ const navigationItems = [
     href: "/repertoire",
     icon: BookOpen,
     color: "border-[#52bda7] bg-gradient-to-br from-[#c9f5e9] via-[#9de5d2] to-[#65cfb7] dark:border-teal-300/35 dark:from-[#1e403e] dark:via-[#192d2e] dark:to-[#121d28]",
-    iconColor: "text-[#268a7a] dark:text-teal-300",
+    iconColor: "text-white",
+    iconBadge: "home-icon-badge-teal",
     delay: "300ms"
   },
   {
@@ -61,7 +66,8 @@ const navigationItems = [
     href: "/special-occasions",
     icon: Sparkles,
     color: "border-[#6741ac] bg-gradient-to-br from-[#a674ed] via-[#8958d7] to-[#6737b5] dark:border-violet-300/40 dark:from-[#3a3157] dark:via-[#29243e] dark:to-[#191b2c]",
-    iconColor: "text-[#fff1c8]",
+    iconColor: "text-[#fff4c2] dark:text-[#fff4c2]",
+    iconBadge: "home-icon-badge-violet",
     delay: "350ms"
   }
 ];
@@ -188,7 +194,9 @@ export default function HomePage() {
                     <Card className={`relative h-full min-h-0 overflow-hidden rounded-[1.2rem] border shadow-[0_8px_22px_-9px_rgba(31,45,68,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#4f8fc1]/70 hover:shadow-[0_14px_28px_-10px_rgba(31,45,68,0.28)] active:scale-[0.97] sm:min-h-[140px] sm:rounded-[1.35rem] ${item.color}`}>
                       <div className={`pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent ${item.title === "Especiales" ? "from-white/10" : "from-white/45"}`} />
                       <CardContent className="relative z-10 flex h-full min-h-0 flex-col items-center justify-center gap-2 p-2 text-center sm:min-h-[140px] sm:gap-3 sm:p-3">
-                        <item.icon className={`home-nav-icon h-8 w-8 transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10 ${item.title === "Especiales" ? "home-nav-icon-special" : ""} ${item.iconColor}`} strokeWidth={1.7} />
+                        <span className={`home-nav-icon-badge ${item.iconBadge} ${item.title === "Especiales" ? "home-nav-icon-special" : ""}`}>
+                          <item.icon className={`home-nav-icon h-7 w-7 transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8 ${item.iconColor}`} strokeWidth={1.8} />
+                        </span>
                         <h3 className={`font-body text-[10px] font-bold uppercase leading-tight tracking-wide transition-colors sm:text-[13px] ${item.title === "Especiales" ? "text-white" : "text-slate-800 dark:text-slate-100"}`}>
                           {item.title}
                         </h3>
