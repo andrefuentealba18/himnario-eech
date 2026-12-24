@@ -20,7 +20,7 @@ const navigationItems = [
     title: "Himnos",
     href: "/hymns",
     icon: Book,
-    color: "border-[#a8cde4] bg-gradient-to-br from-[#e6f5ff] via-[#d7edfb] to-[#b6dcf4] dark:border-sky-300/35 dark:from-[#20384d] dark:via-[#192b3c] dark:to-[#121d2b]",
+    color: "border-[#83bce0] bg-gradient-to-br from-[#d8efff] via-[#bfe3fb] to-[#91c9ed] dark:border-sky-300/35 dark:from-[#20384d] dark:via-[#192b3c] dark:to-[#121d2b]",
     iconColor: "text-[#2e6fa8] dark:text-sky-300",
     delay: "100ms"
   },
@@ -28,7 +28,7 @@ const navigationItems = [
     title: "Alabanzas",
     href: "/praises",
     icon: Music,
-    color: "border-[#c8aad8] bg-gradient-to-br from-[#f8effc] via-[#ebdcf4] to-[#d2b8e8] dark:border-purple-300/35 dark:from-[#382945] dark:via-[#261f34] dark:to-[#171827]",
+    color: "border-[#b68bd0] bg-gradient-to-br from-[#f3e4fc] via-[#e2c9f3] to-[#c89de4] dark:border-purple-300/35 dark:from-[#382945] dark:via-[#261f34] dark:to-[#171827]",
     iconColor: "text-[#8052b4] dark:text-purple-300",
     delay: "150ms"
   },
@@ -36,7 +36,7 @@ const navigationItems = [
     title: "Coros",
     href: "/choirs",
     icon: Mic,
-    color: "border-[#e49b9e] bg-gradient-to-br from-[#ffd8d9] via-[#f9b1b3] to-[#ea8e94] dark:border-rose-300/35 dark:from-[#452832] dark:via-[#2c202c] dark:to-[#1b1823]",
+    color: "border-[#db828c] bg-gradient-to-br from-[#ffcbd0] via-[#f7a2ad] to-[#e87989] dark:border-rose-300/35 dark:from-[#452832] dark:via-[#2c202c] dark:to-[#1b1823]",
     iconColor: "text-[#b34f5b] dark:text-rose-300",
     delay: "200ms"
   },
@@ -44,7 +44,7 @@ const navigationItems = [
     title: "Agrupaciones",
     href: "/youth-choirs",
     icon: Library,
-    color: "border-[#d7ad5c] bg-gradient-to-br from-[#fff0c8] via-[#f7d88d] to-[#ebb95e] dark:border-amber-300/35 dark:from-[#42371f] dark:via-[#2d271e] dark:to-[#1c1b20]",
+    color: "border-[#c99737] bg-gradient-to-br from-[#ffebad] via-[#f5cd70] to-[#e5a83f] dark:border-amber-300/35 dark:from-[#42371f] dark:via-[#2d271e] dark:to-[#1c1b20]",
     iconColor: "text-[#aa792b] dark:text-amber-300",
     delay: "250ms"
   },
@@ -52,7 +52,7 @@ const navigationItems = [
     title: "Repertorios",
     href: "/repertoire",
     icon: BookOpen,
-    color: "border-[#72c7b4] bg-gradient-to-br from-[#d9f7ef] via-[#b8edde] to-[#81d6c2] dark:border-teal-300/35 dark:from-[#1e403e] dark:via-[#192d2e] dark:to-[#121d28]",
+    color: "border-[#52bda7] bg-gradient-to-br from-[#c9f5e9] via-[#9de5d2] to-[#65cfb7] dark:border-teal-300/35 dark:from-[#1e403e] dark:via-[#192d2e] dark:to-[#121d28]",
     iconColor: "text-[#268a7a] dark:text-teal-300",
     delay: "300ms"
   },
@@ -60,7 +60,7 @@ const navigationItems = [
     title: "Especiales",
     href: "/special-occasions",
     icon: Sparkles,
-    color: "border-[#7652b7] bg-gradient-to-br from-[#ad83ed] via-[#9567dc] to-[#6f42c0] dark:border-violet-300/40 dark:from-[#3a3157] dark:via-[#29243e] dark:to-[#191b2c]",
+    color: "border-[#6741ac] bg-gradient-to-br from-[#a674ed] via-[#8958d7] to-[#6737b5] dark:border-violet-300/40 dark:from-[#3a3157] dark:via-[#29243e] dark:to-[#191b2c]",
     iconColor: "text-[#fff1c8]",
     delay: "350ms"
   }
@@ -101,9 +101,9 @@ export default function HomePage() {
   return (
     <div className="home-screen relative w-full overflow-x-hidden bg-[#fffefb] font-body text-[#1b2638] animate-in fade-in duration-1000 dark:bg-[#0b1020] dark:text-slate-100">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#fffefb] to-[#faf8f2] dark:from-[#0b1020] dark:via-[#121a2a] dark:to-[#1a1e32]" />
-        <div className="absolute -left-[28%] -top-[28%] h-[75vw] w-[75vw] rounded-full bg-[#3972b8]/[0.08] blur-[100px] animate-aura-slow dark:bg-[#3972b8]/[0.16]" />
-        <div className="absolute -bottom-[36%] -right-[24%] h-[78vw] w-[78vw] rounded-full bg-[#e5c887]/[0.13] blur-[110px] animate-aura-slow dark:bg-[#b89a62]/[0.15]" style={{ animationDelay: '4s' }} />
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#fffefb] to-[#fff8eb] dark:from-[#0b1020] dark:via-[#121a2a] dark:to-[#1a1e32]" />
+        <div className="absolute -left-[28%] -top-[28%] h-[75vw] w-[75vw] rounded-full bg-[#3972b8]/[0.11] blur-[100px] animate-aura-slow dark:bg-[#3972b8]/[0.16]" />
+        <div className="absolute -bottom-[36%] -right-[24%] h-[78vw] w-[78vw] rounded-full bg-[#e5c887]/[0.16] blur-[110px] animate-aura-slow dark:bg-[#b89a62]/[0.15]" style={{ animationDelay: '4s' }} />
         <div className="absolute inset-0 opacity-30 dark:opacity-10 [background-image:radial-gradient(circle_at_2px_2px,rgba(184,154,98,0.2)_1px,transparent_1px)] [background-size:72px_72px]" />
         <div className="home-note-layer">
           {fallingNotes.map((note) => (

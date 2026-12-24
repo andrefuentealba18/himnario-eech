@@ -329,9 +329,9 @@
   animation-iteration-count: infinite;
 }
 
-.home-note-blue { color: rgba(85, 114, 143, 0.55); }
-.home-note-gold { color: rgba(161, 125, 62, 0.55); }
-.home-note-purple { color: rgba(128, 82, 180, 0.48); }
+.home-note-blue { color: rgba(46, 111, 168, 0.68); }
+.home-note-gold { color: rgba(141, 109, 54, 0.68); }
+.home-note-purple { color: rgba(128, 82, 180, 0.6); }
 
 .dark .home-note-blue { color: rgba(112, 179, 239, 0.78); }
 .dark .home-note-gold { color: rgba(229, 200, 135, 0.78); }
@@ -345,7 +345,7 @@
 
   14%,
   78% {
-    opacity: 0.48;
+    opacity: 0.58;
   }
 
   100% {
