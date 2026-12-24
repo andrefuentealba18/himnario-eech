@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useToast } from '@/hooks/use-toast';
+import { verifyAdminPin } from '@/lib/admin-auth';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -47,24 +48,35 @@ export function SettingsDialog() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof passwordSchema>) {
-    if (values.password === '4002') {
+  async function onSubmit(values: z.infer<typeof passwordSchema>) {
+    try {
+      const isAuthorized = await verifyAdminPin(values.password);
+      if (!isAuthorized) {
+        toast({
+          variant: 'destructive',
+          title: 'Clave incorrecta',
+          description: 'Inténtalo de nuevo.',
+        });
+        return;
+      }
+
       toast({ 
         title: '🔓 Desbloqueado',
         className: 'fixed right-4 top-4 bg-emerald-500 text-white rounded-full flex items-center justify-center px-4 py-2 text-xs font-black border-none shadow-2xl z-[100] !m-0'
       });
       setOpen(false);
-      // Forzamos el reseteo de la animación para que se vea al entrar
       sessionStorage.removeItem('intro_seen_admin');
       router.push('/admin');
-    } else {
+    } catch (error) {
+      console.error('Could not authenticate admin:', error);
       toast({
         variant: 'destructive',
-        title: 'Contraseña Incorrecta',
-        description: 'Inténtalo de nuevo.',
+        title: 'No se pudo validar la clave',
+        description: 'La seguridad de Administración aún no está configurada.',
       });
+    } finally {
+      form.reset();
     }
-    form.reset();
   }
 
   return (

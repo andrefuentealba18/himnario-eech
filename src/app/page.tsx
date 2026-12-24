@@ -19,6 +19,7 @@ import { useAppearance } from '@/hooks/use-appearance';
 import { useChurch } from '@/context/church-context';
 import { useEffect, useState } from 'react';
 import { AppSplash } from '@/components/app-splash';
+import { HelpRequestDialog } from '@/components/help-request-dialog';
 
 const navigationItems = [
   {
@@ -198,6 +199,10 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <HelpRequestDialog />
           </div>
           
           <footer className="w-full text-center space-y-3 sm:space-y-4 animate-in fade-in duration-700 pt-1 pb-4">

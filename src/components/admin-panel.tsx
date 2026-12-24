@@ -20,7 +20,8 @@ import {
   LayoutDashboard,
   ArrowLeft,
   ArrowRight,
-  Plus
+  Plus,
+  MessageSquareText
 } from 'lucide-react';
 import { HymnAdminList } from '@/components/hymn-admin-list';
 import { PraiseAdminList } from '@/components/praise-admin-list';
@@ -36,6 +37,7 @@ import { EditChurchNameDialog } from '@/components/edit-church-name-dialog';
 import { useChurch } from '@/context/church-context';
 import { Activity } from 'lucide-react';
 import { SongReviewList } from '@/components/song-review-list';
+import { FeedbackInbox } from '@/components/feedback-inbox';
 import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
@@ -140,6 +142,14 @@ export function AdminPanel() {
       icon: Sparkles, 
       color: 'from-purple-500/20 to-purple-600/5',
       iconColor: 'text-purple-600'
+    },
+    {
+      id: 'feedback',
+      label: 'Ayuda y sugerencias',
+      desc: 'Mensajes enviados por usuarios',
+      icon: MessageSquareText,
+      color: 'from-cyan-500/20 to-cyan-600/5',
+      iconColor: 'text-cyan-600'
     },
     { 
       id: 'more-settings', 
@@ -278,7 +288,9 @@ export function AdminPanel() {
                   <ArrowLeft className="mr-2 h-4 w-4" /> Volver al Menú
                 </Button>
                 <div className="h-px flex-1 bg-slate-200 dark:bg-white/10" />
-                <Badge variant="secondary" className="capitalize px-3 font-bold">{tab.replace('-', ' ')}</Badge>
+                <Badge variant="secondary" className="capitalize px-3 font-bold">
+                  {tab === 'feedback' ? 'Ayuda y sugerencias' : tab.replace('-', ' ')}
+                </Badge>
               </div>
 
               {tab === 'review' && <SongReviewList />}
@@ -288,6 +300,7 @@ export function AdminPanel() {
               {tab === 'youth-choirs' && <YouthChoirAdminList />}
               {tab === 'special' && <SpecialOccasionAdminList />}
               {tab === 'activity' && <ActivityLogList />}
+              {tab === 'feedback' && <FeedbackInbox />}
               {tab === 'more-settings' && (
                 <div className="space-y-8 pb-10">
                   <DuplicateSongsManager />
