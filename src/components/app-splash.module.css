@@ -222,24 +222,31 @@
 .title {
   margin: 0;
   color: #172235;
-  font-family: var(--font-headline), Georgia, serif;
-  font-size: clamp(38px, 9vw, 58px);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.05;
-  text-shadow: 0 4px 22px rgba(31, 45, 68, 0.08);
+  font-family: "Great Vibes", var(--font-headline), Georgia, serif;
+  font-size: clamp(48px, 11vw, 68px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-shadow: 0 4px 22px rgba(31, 45, 68, 0.12), 0 0 28px rgba(79, 143, 193, 0.16);
 }
 
 .title span {
-  color: #e5c887;
+  display: inline-block;
+  margin-left: 0.08em;
+  color: #4f8fc1;
+  font-family: var(--font-headline), Georgia, serif;
+  font-size: 0.58em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
 .subtitle {
   margin: 0;
-  color: #9a722c;
-  font-size: 11px;
+  color: #2e6fa8;
+  font-size: clamp(13px, 3.5vw, 16px);
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
+  text-shadow: 0 2px 14px rgba(46, 111, 168, 0.22);
 }
 
 .loading {

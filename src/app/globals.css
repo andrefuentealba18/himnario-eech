@@ -337,6 +337,26 @@
 .dark .home-note-gold { color: rgba(229, 200, 135, 0.78); }
 .dark .home-note-purple { color: rgba(194, 154, 235, 0.7); }
 
+.home-nav-icon {
+  filter: drop-shadow(0 2px 2px rgba(15, 23, 42, 0.18));
+  animation: home-icon-glow 3s ease-in-out infinite;
+}
+
+.home-nav-icon-special {
+  animation-duration: 2.4s;
+}
+
+@keyframes home-icon-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 2px 2px rgba(15, 23, 42, 0.18)) drop-shadow(0 0 3px currentColor);
+  }
+
+  50% {
+    filter: drop-shadow(0 2px 2px rgba(15, 23, 42, 0.2)) drop-shadow(0 0 10px currentColor);
+  }
+}
+
 @keyframes home-note-fall {
   0% {
     opacity: 0;
@@ -377,6 +397,12 @@
 @media (prefers-reduced-motion: reduce) {
   .home-note-layer {
     display: none;
+  }
+
+  .home-nav-icon,
+  .home-nav-icon-special {
+    animation: none;
+    filter: drop-shadow(0 0 6px currentColor);
   }
 }
 
