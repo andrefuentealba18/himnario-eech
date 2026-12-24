@@ -227,17 +227,17 @@
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.1;
-  text-shadow: 0 4px 22px rgba(31, 45, 68, 0.12), 0 0 28px rgba(79, 143, 193, 0.16);
+  text-shadow: none;
 }
 
 .title span {
   display: inline-block;
   margin-left: 0.08em;
   color: #4f8fc1;
-  font-family: var(--font-headline), Georgia, serif;
-  font-size: 0.58em;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-family: "Great Vibes", cursive;
+  font-size: 0.88em;
+  font-weight: 400;
+  letter-spacing: 0.05em;
 }
 
 .subtitle {
