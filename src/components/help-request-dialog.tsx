@@ -104,7 +104,7 @@ export function HelpRequestDialog() {
           size="icon"
           aria-label="Pedir ayuda"
           title="Pedir ayuda"
-          className="h-9 w-9 rounded-xl border-[#d8c99e]/80 bg-gradient-to-br from-white to-[#fbf8f0] text-[#34577f] shadow-[0_6px_18px_-6px_rgba(31,45,68,0.22)] transition-all hover:-translate-y-0.5 hover:border-[#b89a62] hover:bg-[#fffdf8] hover:text-[#9a722c] active:scale-95 dark:border-[#806e48] dark:from-slate-900 dark:to-[#202b3b] dark:text-[#e5c887] dark:hover:bg-slate-900 sm:h-11 sm:w-11"
+          className="h-9 w-9 rounded-xl border-[#bfd5e8] bg-gradient-to-br from-white to-[#eef7ff] text-[#34577f] shadow-[0_6px_18px_-6px_rgba(31,45,68,0.22)] transition-all hover:-translate-y-0.5 hover:border-[#4f8fc1] hover:bg-[#f4faff] hover:text-[#2e6fa8] active:scale-95 dark:border-sky-900 dark:from-slate-900 dark:to-[#202b3b] dark:text-sky-200 dark:hover:bg-slate-900 sm:h-11 sm:w-11"
         >
           <Smartphone className="h-4 w-4 sm:h-5 sm:w-5" />
         </Button>

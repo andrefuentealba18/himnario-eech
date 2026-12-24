@@ -87,7 +87,7 @@ export function SettingsDialog() {
           size="icon"
           aria-label="Configuración"
           title="Configuración"
-          className="h-9 w-9 shrink-0 rounded-xl border-[#d8c99e]/75 bg-white/85 p-0 text-[#34577f] shadow-[0_6px_18px_-6px_rgba(31,45,68,0.2)] transition-all hover:-translate-y-0.5 hover:border-[#b89a62] hover:bg-[#fffdf8] hover:text-[#9a722c] active:scale-95 sm:h-11 sm:w-11 dark:border-[#806e48] dark:bg-slate-900/75 dark:hover:bg-slate-900"
+          className="h-9 w-9 shrink-0 rounded-xl border-[#bfd5e8] bg-white/85 p-0 text-[#34577f] shadow-[0_6px_18px_-6px_rgba(31,45,68,0.2)] transition-all hover:-translate-y-0.5 hover:border-[#4f8fc1] hover:bg-[#f4faff] hover:text-[#2e6fa8] active:scale-95 sm:h-11 sm:w-11 dark:border-sky-900 dark:bg-slate-900/75 dark:hover:bg-slate-900"
         >
           <Settings className="h-4 w-4" />
         </Button>

@@ -108,7 +108,7 @@ export function GlobalSearch() {
                     <Input
                         type="search"
                         placeholder="Buscar por título o letra..."
-                        className="h-12 w-full rounded-full border-[#d8d1c1] bg-white/90 pl-11 pr-10 text-sm shadow-[0_6px_18px_-7px_rgba(31,45,68,0.22)] backdrop-blur-md focus-visible:ring-[#b89a62]/45 dark:border-slate-700 dark:bg-slate-900/80 sm:h-[60px]"
+                        className="h-12 w-full rounded-full border-[#bfd5e8] bg-white/90 pl-11 pr-10 text-sm shadow-[0_6px_18px_-7px_rgba(31,45,68,0.22)] backdrop-blur-md focus-visible:ring-[#4f8fc1]/45 dark:border-slate-700 dark:bg-slate-900/80 sm:h-[60px]"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         disabled={!isLoaded}
