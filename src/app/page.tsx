@@ -145,15 +145,15 @@ export default function HomePage() {
             </div>
             
             <div className="space-y-1.5">
-              <div className="flex items-center justify-center gap-2 text-[#55728f]">
+              <div className="flex items-center justify-center gap-2 text-[#2e6fa8]">
                 <div className="h-px w-5 bg-current" />
-                <span className="text-[9px] font-black tracking-[0.25em] uppercase">Oficial</span>
+                <span className="rounded-full border border-[#76a9d1]/75 bg-white/75 px-2 py-0.5 text-[9px] font-black tracking-[0.25em] uppercase text-[#2e6fa8] shadow-[0_2px_8px_rgba(46,111,168,0.12)] dark:border-sky-700/70 dark:bg-slate-900/70 dark:text-sky-200">Oficial</span>
                 <div className="h-px w-5 bg-current" />
               </div>
-              <h1 className="flex items-center justify-center gap-1.5 text-[2rem] leading-none font-cursive text-slate-900 drop-shadow-sm dark:text-white sm:gap-2 sm:text-5xl">
-                Himnario <span className="font-cursive text-[1.8rem] text-[#55728f] dark:text-[#a9c5e3] sm:text-4xl">EECH</span>
+              <h1 className="flex items-center justify-center gap-1.5 text-[2rem] leading-none font-cursive text-[#245d91] drop-shadow-sm dark:text-sky-100 sm:gap-2 sm:text-5xl">
+                Himnario <span className="font-cursive text-[1.8rem] text-[#2e83bd] dark:text-[#a9c5e3] sm:text-4xl">EECH</span>
               </h1>
-              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#6f8eaf] dark:text-[#a9c5e3] sm:text-[10px]">
+              <p className="text-[9px] font-extrabold uppercase tracking-[0.3em] text-[#3d77a6] dark:text-[#a9c5e3] sm:text-[10px]">
                 Ejército Evangélico de Chile
               </p>
               
@@ -201,7 +201,7 @@ export default function HomePage() {
           </div>
 
           <footer className="mt-auto w-full pt-2 animate-in fade-in duration-700">
-            <div className="flex w-full flex-nowrap items-center justify-center gap-1.5">
+            <div className="mx-auto flex w-max max-w-full flex-nowrap items-center justify-center gap-2 rounded-2xl border border-[#8fb8d9]/80 bg-white/70 px-2.5 py-2 shadow-[0_8px_24px_-9px_rgba(46,111,168,0.38),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-lg dark:border-sky-800/80 dark:bg-slate-900/65 dark:shadow-[0_8px_24px_-9px_rgba(59,130,246,0.28)]">
               <div className="shrink-0 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <HelpRequestDialog />
               </div>
