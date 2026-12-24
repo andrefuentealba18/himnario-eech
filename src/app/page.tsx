@@ -20,7 +20,7 @@ const navigationItems = [
     title: "Himnos",
     href: "/hymns",
     icon: Book,
-    color: "border-[#478fc4] bg-gradient-to-br from-[#a8d3ef] via-[#7bb9e4] to-[#4b91ca] dark:border-sky-200/50 dark:from-[#285779] dark:via-[#1d4162] dark:to-[#14283e]",
+    color: "border-[#478fc4] bg-gradient-to-br from-[#a8daf8] via-[#78bceb] to-[#4d93cf] dark:border-sky-200/50 dark:from-[#285779] dark:via-[#1d4162] dark:to-[#14283e]",
     iconColor: "text-white dark:text-white",
     delay: "100ms"
   },
@@ -28,7 +28,7 @@ const navigationItems = [
     title: "Alabanzas",
     href: "/praises",
     icon: Music,
-    color: "border-[#965dbb] bg-gradient-to-br from-[#d5b4e8] via-[#b587d4] to-[#9055b7] dark:border-purple-200/50 dark:from-[#59366f] dark:via-[#39294f] dark:to-[#211a31]",
+    color: "border-[#965dbb] bg-gradient-to-br from-[#dfb5f1] via-[#c389e1] to-[#a45ccb] dark:border-purple-200/50 dark:from-[#59366f] dark:via-[#39294f] dark:to-[#211a31]",
     iconColor: "text-white dark:text-white",
     delay: "150ms"
   },
@@ -36,7 +36,7 @@ const navigationItems = [
     title: "Coros",
     href: "/choirs",
     icon: Mic,
-    color: "border-[#b84560] bg-gradient-to-br from-[#e9aab7] via-[#d87b90] to-[#b94463] dark:border-rose-200/50 dark:from-[#633443] dark:via-[#402735] dark:to-[#251a28]",
+    color: "border-[#b84560] bg-gradient-to-br from-[#f2b1be] via-[#e18297] to-[#c6516e] dark:border-rose-200/50 dark:from-[#633443] dark:via-[#402735] dark:to-[#251a28]",
     iconColor: "text-white dark:text-white",
     delay: "200ms"
   },
@@ -44,7 +44,7 @@ const navigationItems = [
     title: "Agrupaciones",
     href: "/youth-choirs",
     icon: Library,
-    color: "border-[#b96339] bg-gradient-to-br from-[#e8c18e] via-[#df9c5b] to-[#c66a3d] dark:border-orange-200/50 dark:from-[#66442e] dark:via-[#443027] dark:to-[#281e20]",
+    color: "border-[#b96339] bg-gradient-to-br from-[#f3c58f] via-[#e8a160] to-[#ca7042] dark:border-orange-200/50 dark:from-[#66442e] dark:via-[#443027] dark:to-[#281e20]",
     iconColor: "text-white dark:text-white",
     delay: "250ms"
   },
@@ -52,7 +52,7 @@ const navigationItems = [
     title: "Repertorios",
     href: "/repertoire",
     icon: BookOpen,
-    color: "border-[#298b78] bg-gradient-to-br from-[#a4dfd1] via-[#70c6b3] to-[#399b89] dark:border-teal-200/50 dark:from-[#28635e] dark:via-[#1e4648] dark:to-[#142731]",
+    color: "border-[#298b78] bg-gradient-to-br from-[#a3e3d2] via-[#72cdb8] to-[#45a992] dark:border-teal-200/50 dark:from-[#28635e] dark:via-[#1e4648] dark:to-[#142731]",
     iconColor: "text-white dark:text-white",
     delay: "300ms"
   },
@@ -60,7 +60,7 @@ const navigationItems = [
     title: "Especiales",
     href: "/special-occasions",
     icon: Sparkles,
-    color: "border-[#6240a1] bg-gradient-to-br from-[#ac8bd5] via-[#8762c9] to-[#6040aa] dark:border-violet-200/55 dark:from-[#564181] dark:via-[#392c62] dark:to-[#211d3d]",
+    color: "border-[#6240a1] bg-gradient-to-br from-[#bd9ce9] via-[#9872da] to-[#7550be] dark:border-violet-200/55 dark:from-[#564181] dark:via-[#392c62] dark:to-[#211d3d]",
     iconColor: "text-white dark:text-white",
     delay: "350ms"
   }
@@ -186,7 +186,7 @@ export default function HomePage() {
                 <div key={item.title} className="aspect-[1.4/1] w-full animate-in fade-in zoom-in-95 duration-500 sm:aspect-auto" style={{ animationDelay: item.delay }}>
                   <Link href={item.href} className="group block h-full rounded-[1.35rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                     <Card className={`relative h-full min-h-0 overflow-hidden rounded-[1.2rem] border shadow-[0_8px_22px_-9px_rgba(31,45,68,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#4f8fc1]/70 hover:shadow-[0_14px_28px_-10px_rgba(31,45,68,0.28)] active:scale-[0.97] sm:min-h-[140px] sm:rounded-[1.35rem] ${item.color}`}>
-                      <div className={`pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent ${item.title === "Especiales" ? "from-white/10" : "from-white/25"}`} />
+                      <div className={`pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent ${item.title === "Especiales" ? "from-white/10" : "from-white/15"}`} />
                       <CardContent className="relative z-10 flex h-full min-h-0 flex-col items-center justify-center gap-2 p-2 text-center sm:min-h-[140px] sm:gap-3 sm:p-3">
                         <item.icon className={`home-nav-icon h-8 w-8 transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10 ${item.title === "Especiales" ? "home-nav-icon-special" : ""} ${item.iconColor}`} strokeWidth={1.8} />
                         <h3 className={`font-body text-[10px] font-bold uppercase leading-tight tracking-wide transition-colors sm:text-[13px] ${item.title === "Especiales" ? "text-white" : "text-slate-800 dark:text-slate-100"}`}>
