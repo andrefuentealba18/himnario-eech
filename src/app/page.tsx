@@ -98,11 +98,11 @@ export default function HomePage() {
       </div>
 
       <div className="relative z-10 flex min-h-svh flex-col">
-        <div className="absolute right-3 top-3 z-30 sm:right-5 sm:top-5">
+        <div className="absolute right-3 top-[max(4.5rem,env(safe-area-inset-top))] z-30 sm:right-5 sm:top-5">
           <AppearanceDialog compact />
         </div>
 
-        <main className="container mx-auto flex min-h-svh max-w-2xl flex-1 flex-col items-center justify-start gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] sm:gap-4">
+        <main className="container mx-auto flex min-h-svh max-w-2xl flex-1 flex-col items-center justify-start gap-3 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(env(safe-area-inset-top),clamp(5rem,14svh,7.5rem))] sm:gap-4 sm:pb-4 sm:pt-3">
           
           <header className="w-full space-y-2.5 text-center animate-in fade-in slide-in-from-top-3 duration-700">
             <div className="relative inline-flex items-center justify-center group">
@@ -160,11 +160,11 @@ export default function HomePage() {
           <div className="mt-8 w-full max-w-[580px] sm:mt-0">
             <div className="grid grid-cols-3 gap-3">
               {navigationItems.map((item) => (
-                <div key={item.title} className="animate-in fade-in zoom-in-95 duration-500" style={{ animationDelay: item.delay }}>
+                <div key={item.title} className="aspect-square animate-in fade-in zoom-in-95 duration-500 sm:aspect-auto" style={{ animationDelay: item.delay }}>
                   <Link href={item.href} className="group block h-full rounded-[1.35rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-                    <Card className={`relative h-full min-h-[120px] overflow-hidden rounded-[1.2rem] border shadow-[0_8px_22px_-9px_rgba(31,45,68,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b89a62]/70 hover:shadow-[0_14px_28px_-10px_rgba(31,45,68,0.28)] active:scale-[0.97] sm:min-h-[140px] sm:rounded-[1.35rem] ${item.color}`}>
+                    <Card className={`relative h-full min-h-0 overflow-hidden rounded-[1.2rem] border shadow-[0_8px_22px_-9px_rgba(31,45,68,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b89a62]/70 hover:shadow-[0_14px_28px_-10px_rgba(31,45,68,0.28)] active:scale-[0.97] sm:min-h-[140px] sm:rounded-[1.35rem] ${item.color}`}>
                       <div className={`pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent ${item.title === "Especiales" ? "from-white/10" : "from-white/45"}`} />
-                      <CardContent className="relative z-10 flex h-full min-h-[120px] flex-col items-center justify-center gap-2 p-2 text-center sm:min-h-[140px] sm:gap-3 sm:p-3">
+                      <CardContent className="relative z-10 flex h-full min-h-0 flex-col items-center justify-center gap-2 p-2 text-center sm:min-h-[140px] sm:gap-3 sm:p-3">
                         <item.icon className={`h-8 w-8 drop-shadow-[0_3px_2px_rgba(15,23,42,0.22)] transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10 ${item.iconColor}`} strokeWidth={1.7} />
                         <h3 className={`font-body text-[10px] font-bold uppercase leading-tight tracking-wide transition-colors sm:text-[13px] ${item.title === "Especiales" ? "text-white" : "text-slate-800 dark:text-slate-100"}`}>
                           {item.title}
