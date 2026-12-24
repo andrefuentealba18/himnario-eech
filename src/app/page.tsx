@@ -102,7 +102,7 @@ export default function HomePage() {
           <AppearanceDialog compact />
         </div>
 
-        <main className="container mx-auto flex min-h-svh max-w-2xl flex-1 flex-col items-center justify-start gap-3 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(env(safe-area-inset-top),clamp(5rem,14svh,7.5rem))] sm:gap-4 sm:pb-4 sm:pt-3">
+        <main className="container mx-auto flex min-h-svh max-w-2xl flex-1 flex-col items-center justify-start gap-3 px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[max(env(safe-area-inset-top),clamp(5rem,14svh,7.5rem))] sm:gap-4 sm:pb-4 sm:pt-3">
           
           <header className="w-full space-y-2.5 text-center animate-in fade-in slide-in-from-top-3 duration-700">
             <div className="relative inline-flex items-center justify-center group">
