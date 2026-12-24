@@ -223,10 +223,11 @@
   margin: 0;
   color: #172235;
   font-family: "Great Vibes", var(--font-headline), Georgia, serif;
-  font-size: clamp(48px, 11vw, 68px);
+  font-size: clamp(30px, 9.5vw, 54px);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.1;
+  white-space: nowrap;
   text-shadow: none;
 }
 

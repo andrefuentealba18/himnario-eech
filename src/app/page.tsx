@@ -20,7 +20,7 @@ const navigationItems = [
     title: "Himnos",
     href: "/hymns",
     icon: Book,
-    color: "border-[#83bce0] bg-gradient-to-br from-[#d8efff] via-[#bfe3fb] to-[#91c9ed] dark:border-sky-300/35 dark:from-[#20384d] dark:via-[#192b3c] dark:to-[#121d2b]",
+    color: "border-[#4e9bd4] bg-gradient-to-br from-[#c4eaff] via-[#8fd1ff] to-[#59a9e8] dark:border-sky-200/50 dark:from-[#285779] dark:via-[#1d4162] dark:to-[#14283e]",
     iconColor: "text-white",
     iconBadge: "home-icon-badge-blue",
     delay: "100ms"
@@ -29,7 +29,7 @@ const navigationItems = [
     title: "Alabanzas",
     href: "/praises",
     icon: Music,
-    color: "border-[#b68bd0] bg-gradient-to-br from-[#f3e4fc] via-[#e2c9f3] to-[#c89de4] dark:border-purple-300/35 dark:from-[#382945] dark:via-[#261f34] dark:to-[#171827]",
+    color: "border-[#a66ccc] bg-gradient-to-br from-[#f4ddff] via-[#ddaefa] to-[#b978e5] dark:border-purple-200/50 dark:from-[#59366f] dark:via-[#39294f] dark:to-[#211a31]",
     iconColor: "text-white",
     iconBadge: "home-icon-badge-purple",
     delay: "150ms"
@@ -38,7 +38,7 @@ const navigationItems = [
     title: "Coros",
     href: "/choirs",
     icon: Mic,
-    color: "border-[#db828c] bg-gradient-to-br from-[#ffcbd0] via-[#f7a2ad] to-[#e87989] dark:border-rose-300/35 dark:from-[#452832] dark:via-[#2c202c] dark:to-[#1b1823]",
+    color: "border-[#c74c68] bg-gradient-to-br from-[#ffc4ce] via-[#f58ca1] to-[#df5275] dark:border-rose-200/50 dark:from-[#633443] dark:via-[#402735] dark:to-[#251a28]",
     iconColor: "text-white",
     iconBadge: "home-icon-badge-rose",
     delay: "200ms"
@@ -47,7 +47,7 @@ const navigationItems = [
     title: "Agrupaciones",
     href: "/youth-choirs",
     icon: Library,
-    color: "border-[#d9825d] bg-gradient-to-br from-[#ffe1cf] via-[#ffc0a0] to-[#f49a70] dark:border-orange-300/35 dark:from-[#422d26] dark:via-[#2d2222] dark:to-[#1c1b20]",
+    color: "border-[#c9673a] bg-gradient-to-br from-[#ffdcaf] via-[#ffb874] to-[#ee7b43] dark:border-orange-200/50 dark:from-[#66442e] dark:via-[#443027] dark:to-[#281e20]",
     iconColor: "text-white",
     iconBadge: "home-icon-badge-orange",
     delay: "250ms"
@@ -56,7 +56,7 @@ const navigationItems = [
     title: "Repertorios",
     href: "/repertoire",
     icon: BookOpen,
-    color: "border-[#52bda7] bg-gradient-to-br from-[#c9f5e9] via-[#9de5d2] to-[#65cfb7] dark:border-teal-300/35 dark:from-[#1e403e] dark:via-[#192d2e] dark:to-[#121d28]",
+    color: "border-[#299984] bg-gradient-to-br from-[#c4fff0] via-[#7ce5ce] to-[#36bda4] dark:border-teal-200/50 dark:from-[#28635e] dark:via-[#1e4648] dark:to-[#142731]",
     iconColor: "text-white",
     iconBadge: "home-icon-badge-teal",
     delay: "300ms"
@@ -65,7 +65,7 @@ const navigationItems = [
     title: "Especiales",
     href: "/special-occasions",
     icon: Sparkles,
-    color: "border-[#6741ac] bg-gradient-to-br from-[#a674ed] via-[#8958d7] to-[#6737b5] dark:border-violet-300/40 dark:from-[#3a3157] dark:via-[#29243e] dark:to-[#191b2c]",
+    color: "border-[#6741ac] bg-gradient-to-br from-[#bd91ff] via-[#9764ed] to-[#693bd0] dark:border-violet-200/55 dark:from-[#564181] dark:via-[#392c62] dark:to-[#211d3d]",
     iconColor: "text-[#fff4c2] dark:text-[#fff4c2]",
     iconBadge: "home-icon-badge-violet",
     delay: "350ms"
