@@ -301,6 +301,37 @@
   animation: pulse-slow 4s ease-in-out infinite;
 }
 
+@layer utilities {
+  .home-screen {
+    min-height: 100svh;
+  }
+}
+
+@supports (min-height: 100dvh) {
+  .home-screen {
+    min-height: 100dvh;
+  }
+}
+
+@media (max-width: 639px) and (max-height: 740px) {
+  .home-layout {
+    gap: 0.5rem;
+    padding-top: max(env(safe-area-inset-top), 3.5rem);
+  }
+
+  .home-emblem {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .home-navigation {
+    margin-top: 0.75rem;
+  }
+
+  .home-navigation-grid {
+    gap: 0.5rem;
+  }
+}
 
 
 /* PRINT STYLES FOR REPERTOIRES */

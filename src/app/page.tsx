@@ -89,7 +89,7 @@ export default function HomePage() {
   if (!isReady) return null;
 
   return (
-    <div className="relative min-h-svh w-full overflow-x-hidden bg-[#fffefb] font-body text-[#1b2638] animate-in fade-in duration-1000 dark:bg-[#111827] dark:text-slate-100">
+    <div className="home-screen relative w-full overflow-x-hidden bg-[#fffefb] font-body text-[#1b2638] animate-in fade-in duration-1000 dark:bg-[#111827] dark:text-slate-100">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 bg-gradient-to-br from-white via-[#fffefb] to-[#faf8f2] dark:from-[#111827] dark:via-[#131b29] dark:to-[#1b2638]" />
         <div className="absolute -left-[28%] -top-[28%] h-[75vw] w-[75vw] rounded-full bg-[#3972b8]/[0.08] blur-[100px] animate-aura-slow dark:bg-[#3972b8]/[0.12]" />
@@ -97,18 +97,18 @@ export default function HomePage() {
         <div className="absolute inset-0 opacity-30 dark:opacity-10 [background-image:radial-gradient(circle_at_2px_2px,rgba(184,154,98,0.2)_1px,transparent_1px)] [background-size:72px_72px]" />
       </div>
 
-      <div className="relative z-10 flex min-h-svh flex-col">
+      <div className="home-screen relative z-10 flex flex-col">
         <div className="absolute right-3 top-[max(4.5rem,env(safe-area-inset-top))] z-30 sm:right-5 sm:top-5">
           <AppearanceDialog compact />
         </div>
 
-        <main className="container mx-auto flex min-h-svh max-w-2xl flex-1 flex-col items-center justify-start gap-3 px-4 pb-[max(0.5rem,calc(env(safe-area-inset-bottom)-1.5rem))] pt-[max(env(safe-area-inset-top),clamp(5rem,14svh,7.5rem))] sm:gap-4 sm:pb-4 sm:pt-3">
+        <main className="home-screen home-layout container mx-auto flex max-w-2xl flex-1 flex-col items-center justify-start gap-3 px-4 pb-[max(0.5rem,calc(env(safe-area-inset-bottom)-1.5rem))] pt-[max(env(safe-area-inset-top),clamp(5rem,14svh,7.5rem))] sm:gap-4 sm:pb-4 sm:pt-3">
           
           <header className="w-full space-y-2.5 text-center animate-in fade-in slide-in-from-top-3 duration-700">
             <div className="relative inline-flex items-center justify-center group">
               <div className="absolute inset-0 scale-125 rounded-full bg-[#e5c887]/25 opacity-50 blur-[30px] dark:bg-[#b89a62]/20" />
               <div className="relative rounded-full bg-gradient-to-tr from-[#b89a62] via-[#fff0c7] to-[#927442] p-1 shadow-[0_10px_35px_rgba(31,45,68,0.16)] animate-float">
-                <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 dark:bg-slate-900 sm:h-40 sm:w-40">
+                <div className="home-emblem flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 dark:bg-slate-900 sm:h-40 sm:w-40">
                   <Image 
                     src={insigniaUrl} 
                     alt="Insignia EECH" 
@@ -157,8 +157,8 @@ export default function HomePage() {
             <GlobalSearch />
           </div>
 
-          <div className="mt-8 w-full max-w-[580px] sm:mt-0">
-            <div className="grid grid-cols-3 gap-3">
+          <div className="home-navigation mt-8 w-full max-w-[580px] sm:mt-0">
+            <div className="home-navigation-grid grid grid-cols-3 gap-3">
               {navigationItems.map((item) => (
                 <div key={item.title} className="aspect-square animate-in fade-in zoom-in-95 duration-500 sm:aspect-auto" style={{ animationDelay: item.delay }}>
                   <Link href={item.href} className="group block h-full rounded-[1.35rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
