@@ -158,9 +158,9 @@ export default function HomePage() {
           </div>
 
           <div className="home-navigation mt-8 w-full max-w-[580px] sm:mt-0">
-            <div className="home-navigation-grid grid grid-cols-3 gap-3">
+            <div className="home-navigation-grid grid grid-cols-2 gap-3 sm:grid-cols-3">
               {navigationItems.map((item) => (
-                <div key={item.title} className="aspect-square animate-in fade-in zoom-in-95 duration-500 sm:aspect-auto" style={{ animationDelay: item.delay }}>
+                <div key={item.title} className="aspect-square w-[clamp(4rem,12svh,6.5rem)] justify-self-center animate-in fade-in zoom-in-95 duration-500 sm:w-full sm:aspect-auto" style={{ animationDelay: item.delay }}>
                   <Link href={item.href} className="group block h-full rounded-[1.35rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                     <Card className={`relative h-full min-h-0 overflow-hidden rounded-[1.2rem] border shadow-[0_8px_22px_-9px_rgba(31,45,68,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b89a62]/70 hover:shadow-[0_14px_28px_-10px_rgba(31,45,68,0.28)] active:scale-[0.97] sm:min-h-[140px] sm:rounded-[1.35rem] ${item.color}`}>
                       <div className={`pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent ${item.title === "Especiales" ? "from-white/10" : "from-white/45"}`} />
