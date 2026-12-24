@@ -313,6 +313,47 @@
   }
 }
 
+.home-note-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.home-note {
+  position: absolute;
+  top: -2rem;
+  opacity: 0;
+  filter: drop-shadow(0 2px 6px currentColor);
+  animation-name: home-note-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.home-note-blue { color: rgba(85, 114, 143, 0.55); }
+.home-note-gold { color: rgba(161, 125, 62, 0.55); }
+.home-note-purple { color: rgba(128, 82, 180, 0.48); }
+
+.dark .home-note-blue { color: rgba(112, 179, 239, 0.78); }
+.dark .home-note-gold { color: rgba(229, 200, 135, 0.78); }
+.dark .home-note-purple { color: rgba(194, 154, 235, 0.7); }
+
+@keyframes home-note-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, -8vh, 0) rotate(-18deg);
+  }
+
+  14%,
+  78% {
+    opacity: 0.48;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(24px, 110vh, 0) rotate(26deg);
+  }
+}
+
 @media (max-width: 639px) and (max-height: 740px) {
   .home-layout {
     gap: 0.375rem;
@@ -333,6 +374,11 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .home-note-layer {
+    display: none;
+  }
+}
 
 /* PRINT STYLES FOR REPERTOIRES */
 @media print {
