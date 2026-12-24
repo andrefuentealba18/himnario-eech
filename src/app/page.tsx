@@ -21,7 +21,7 @@ const navigationItems = [
     href: "/hymns",
     icon: Book,
     color: "border-[#4e9bd4] bg-gradient-to-br from-[#c4eaff] via-[#8fd1ff] to-[#59a9e8] dark:border-sky-200/50 dark:from-[#285779] dark:via-[#1d4162] dark:to-[#14283e]",
-    iconColor: "text-[#155f96] dark:text-sky-200",
+    iconColor: "text-white dark:text-white",
     delay: "100ms"
   },
   {
@@ -29,7 +29,7 @@ const navigationItems = [
     href: "/praises",
     icon: Music,
     color: "border-[#a66ccc] bg-gradient-to-br from-[#f4ddff] via-[#ddaefa] to-[#b978e5] dark:border-purple-200/50 dark:from-[#59366f] dark:via-[#39294f] dark:to-[#211a31]",
-    iconColor: "text-[#72399c] dark:text-purple-200",
+    iconColor: "text-white dark:text-white",
     delay: "150ms"
   },
   {
@@ -37,7 +37,7 @@ const navigationItems = [
     href: "/choirs",
     icon: Mic,
     color: "border-[#c74c68] bg-gradient-to-br from-[#ffc4ce] via-[#f58ca1] to-[#df5275] dark:border-rose-200/50 dark:from-[#633443] dark:via-[#402735] dark:to-[#251a28]",
-    iconColor: "text-[#a33a55] dark:text-rose-200",
+    iconColor: "text-white dark:text-white",
     delay: "200ms"
   },
   {
@@ -45,7 +45,7 @@ const navigationItems = [
     href: "/youth-choirs",
     icon: Library,
     color: "border-[#c9673a] bg-gradient-to-br from-[#ffdcaf] via-[#ffb874] to-[#ee7b43] dark:border-orange-200/50 dark:from-[#66442e] dark:via-[#443027] dark:to-[#281e20]",
-    iconColor: "text-[#a64d23] dark:text-orange-200",
+    iconColor: "text-white dark:text-white",
     delay: "250ms"
   },
   {
@@ -53,7 +53,7 @@ const navigationItems = [
     href: "/repertoire",
     icon: BookOpen,
     color: "border-[#299984] bg-gradient-to-br from-[#c4fff0] via-[#7ce5ce] to-[#36bda4] dark:border-teal-200/50 dark:from-[#28635e] dark:via-[#1e4648] dark:to-[#142731]",
-    iconColor: "text-[#117e6c] dark:text-teal-200",
+    iconColor: "text-white dark:text-white",
     delay: "300ms"
   },
   {
@@ -61,7 +61,7 @@ const navigationItems = [
     href: "/special-occasions",
     icon: Sparkles,
     color: "border-[#6741ac] bg-gradient-to-br from-[#bd91ff] via-[#9764ed] to-[#693bd0] dark:border-violet-200/55 dark:from-[#564181] dark:via-[#392c62] dark:to-[#211d3d]",
-    iconColor: "text-[#fff4c2]",
+    iconColor: "text-white dark:text-white",
     delay: "350ms"
   }
 ];
